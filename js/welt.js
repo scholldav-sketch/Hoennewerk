@@ -2,7 +2,7 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import * as X from './textur.js?v=2612261943';
+import * as X from './textur.js?v=2612261950';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 
 export async function bau(scene, stufe, melde) {
