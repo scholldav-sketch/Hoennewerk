@@ -1,5 +1,5 @@
 // Fachinhalte der Schicht, Zielgruppe: 1. Ausbildungsjahr.
-export const VERSION = '1.5.2';
+export const VERSION = '1.6.0';
 // Hier lassen sich Texte, Werte und Tipps ohne 3D-Kenntnisse ändern.
 export const AUFTRAG = { nr: 'FA 26-1184', teil: 'Haltewinkel HW-40', menge: 1200, werkstoff: 'DC01 (Kaltband)', band: '2,0 × 85 mm', ug: 39.7, og: 40.3 };
 
@@ -82,11 +82,23 @@ export const WISSEN = [
   ['Regelkarte', 'Hier trägst du Mittelwerte ein. Über der Warngrenze beobachtest du genauer. Ab der Eingriffsgrenze musst du nachstellen.'],
   ['Stichprobe', 'Du prüfst nicht jedes Teil, sondern in festen Abständen einige. So erkennst du früh, wenn sich etwas verändert.']];
 
-// Argumente, mit denen die Lernenden ihre eigene Begründung vergleichen
-export const GRUENDE = {
-  folge: ['Zum Einfädeln brauche ich Coil und Werkzeug.', 'Ich sichere Strom, Druckluft und Stößel, bevor ich in die Presse greife.', 'Das Erststück zeigt mir einen Fehler, bevor 1200 Teile falsch sind.'],
-  hub: ['Mehr Hübe bedeuten kürzere Fertigungszeit.', 'Bei zu vielen Hüben klemmen eher Teile.', 'Die Werkzeugkarte empfiehlt höchstens 60 Hübe.'],
-  probe: ['Das Maß wächst, wenn die Presse warm wird.', 'Prüfe ich selten, fällt ein Fehler spät auf.', 'Jede Stichprobe kostet Zeit und Wege.'] };
+// Begründungen zur Auswahl: [Antwort, richtig?, Rückmeldung]. Bei Hubzahl und Stichprobe hängt der richtige Grund von der Wahl ab.
+const HUB_X = [['Je schneller die Presse läuft, desto genauer werden die Teile.', 0, 'Mehr Tempo macht die Teile nicht genauer. Bei zu vielen Hüben klemmen eher Teile.'], ['Die Hubzahl ist egal, die Presse stellt sich von selbst passend ein.', 0, 'Die Hubzahl stellst du am Bedienpult ein. Die Grenze steht auf der Werkzeugkarte.']];
+const PROBE_X = [['Wenn das Erststück stimmt, bleiben auch alle weiteren Teile gleich.', 0, 'Das Maß wächst, wenn die Presse warm wird. Das hat dir Jupp erzählt.'], ['Durch jede Stichprobe werden die nächsten Teile von selbst genauer.', 0, 'Messen allein ändert nichts. Du erkennst nur, ob du nachstellen musst.']];
+export const GRUND = {
+  folge: { 0: [['Erst prüfe und sichere ich die Anlage. Danach baue ich um und fertige.', 1, 'Sicherheit kommt vor dem Umbau, und jeder Schritt braucht den davor.'], ['Die Reihenfolge ist egal, solange am Ende alle Schritte erledigt sind.', 0, 'Manche Schritte brauchen einen anderen vorher. Ohne Sichern kann dich der Stößel verletzen.'], ['Ich beginne mit den schnellen Schritten, dann bin ich früher fertig.', 0, 'Nicht die Zeit entscheidet, sondern was vorher sicher und fertig sein muss.']] },
+  hub: { 40: [['Ich bleibe unter der Grenze der Werkzeugkarte und schone das Werkzeug.', 1, 'Die Serie dauert so 30 Minuten statt 20, läuft aber ruhig.'], ...HUB_X], 60: [['Das ist die höchste empfohlene Hubzahl. So bin ich schnell und sicher.', 1, 'Die Serie dauert so 20 Minuten.'], ...HUB_X] },
+  probe: { 100: [['Das Maß wächst dazwischen nur um 0,025 mm. Fehler sehe ich sehr früh.', 1, 'Dafür misst du oft.'], ...PROBE_X], 200: [['Das Maß wächst dazwischen um 0,05 mm. Das liegt unter 0,1 mm.', 1, 'So bemerkst du Änderungen rechtzeitig.'], ...PROBE_X] } };
+// Nachfragen von Ayla im Fachgespräch
+export const FRAGEN = {
+  folge: ['Was ist, wenn ein Kollege die Presse einschalten will, während du das Werkzeug einbaust?', [['Das geht nicht. Mein eigenes Schloss hängt am Hauptschalter.', 1, 'Deshalb hat jeder sein eigenes Schloss, und nur du nimmst es wieder ab.'], ['Dann rufe ich laut, damit er es merkt und wieder ausschaltet.', 0, 'Dann ist es zu spät. Das Einschalten muss vorher unmöglich sein.'], ['Das ist nicht schlimm, denn der Not-Halt ist ja gedrückt.', 0, 'Not-Halt reicht nicht. Den kann jeder entriegeln.']]],
+  hub: ['Der Kunde drängelt. Kannst du die Presse auf 80 Hübe stellen?', [['Nein. Die Werkzeugkarte empfiehlt höchstens 60 Hübe pro Minute.', 1, 'Zu viele Hübe führen eher zu Teilestau. Dann verlierst du mehr Zeit, als du sparst.'], ['Ja. Wenn der Kunde drängelt, geht das Tempo immer vor.', 0, 'Termindruck ändert die Grenze des Werkzeugs nicht.'], ['Ja, aber nur, solange noch keine Störung gemeldet wird.', 0, 'Dann reagierst du erst, wenn etwas passiert ist. Halte dich an die Werkzeugkarte.']]],
+  probe: ['Drei Stichproben steigen nacheinander an, liegen aber noch in den Warngrenzen. Was machst du?', [['Ich beobachte weiter und stelle nach, wenn die Warngrenze erreicht ist.', 1, 'Du achtest auf die Richtung der Punkte, nicht nur auf den letzten Wert.'], ['Ich messe nicht mehr, denn alle Teile sind bisher in Ordnung.', 0, 'Die Punkte wandern nach oben. Gerade dann musst du weiter messen.'], ['Ich halte sofort an und werfe alle bisherigen Teile weg.', 0, 'Die Teile liegen in der Toleranz. Wegwerfen wäre unnötiger Ausschuss.']]] };
+// Rückblick am Ende: kein Richtig oder Falsch
+export const RUECKBLICK = [
+  ['Was ist mir gut gelungen?', ['Ich habe die Presse sicher umgerüstet.', 'Ich habe genau gemessen und gerechnet.', 'Ich habe Störungen ruhig gelöst.']],
+  ['Was mache ich beim nächsten Mal anders?', ['Ich lese die Unterlagen vorher genauer.', 'Ich achte mehr auf jeden Sicherungsschritt.', 'Ich messe früher und stelle rechtzeitig nach.']],
+  ['Wie lief die Zusammenarbeit?', ['Wir haben uns gut abgesprochen.', 'Ich habe viel von meinem Partner gelernt.', 'Wir sollten uns genauer absprechen.']]];
 
 // Rückmeldung zu den Entscheidungen an der Planungstafel: [passt?, Erklärung]
 export const FERTIGUNG = {

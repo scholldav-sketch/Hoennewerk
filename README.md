@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 1.5.2**
+**Version 1.6.0**
 
 ## Spielen
 
@@ -26,6 +26,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **1.6.0** (26.12.2026): Begründungen und Rückblick zum Auswählen statt Schreiben, Nachfragen von Ayla mit Rückmeldung
 - **1.5.2** (26.12.2026): Die Planungstafel zeigt, was am Arbeitsplan noch fehlt
 - **1.5.1** (26.12.2026): Angaben, Tipps und Taschenrechner bei Hubzahl und Stichprobe
 - **1.5.0** (26.12.2026): Das Spiel lädt neue Versionen selbst (`version.json`)
