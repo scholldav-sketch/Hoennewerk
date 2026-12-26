@@ -1,0 +1,83 @@
+// Fachinhalte der Schicht, Zielgruppe: 1. Ausbildungsjahr.
+// Hier lassen sich Texte, Werte und Tipps ohne 3D-Kenntnisse ändern.
+export const AUFTRAG = { nr: 'FA 26-1184', teil: 'Haltewinkel HW-40', menge: 1200, werkstoff: 'DC01 (Kaltband)', band: '2,0 × 85 mm', ug: 39.7, og: 40.3 };
+
+export const STUFEN = [
+  ['Informieren', 'Was soll ich tun? Du sammelst alles, was du für den Auftrag wissen musst.'],
+  ['Planen', 'Wie gehe ich vor? Du legst Arbeitsschritte, Werte und Prüfmittel fest.'],
+  ['Entscheiden', 'Welcher Weg ist der richtige? Du besprichst deinen Plan mit Ayla.'],
+  ['Ausführen', 'Du arbeitest nach deinem Plan. Die Halle reagiert auf das, was du tust.'],
+  ['Kontrollieren', 'Ist der Auftrag fachgerecht erledigt? Du vergleichst Soll und Ist.'],
+  ['Bewerten', 'Was mache ich beim nächsten Mal besser? Du blickst auf deine Arbeit zurück.']
+];
+
+export const PSA = [
+  { t: 'Sicherheitsschuhe S3', ok: 1 }, { t: 'Gehörschutz', ok: 1 }, { t: 'Schutzbrille', ok: 1 }, { t: 'Schnittschutzhandschuhe', ok: 1 },
+  { t: 'Kopfhörer mit Musik', ok: 0, w: 'Nimm die Kopfhörer raus. Damit hörst du keine Warnung.' },
+  { t: 'Ring und Armbanduhr', ok: 0, w: 'Leg Ring und Uhr ab. Damit bleibst du an der Anlage hängen.' },
+  { t: 'Offene Jacke mit Kordeln', ok: 0, w: 'So nicht: Lose Kordeln ziehen dich in die Rollen.' }];
+
+export const COILS = [{ z: ['DC01', '1,5 × 85 mm', '374 kg', 'Charge 77310'] }, { z: ['DC01', '2,0 × 85 mm', '499 kg', 'Charge 77342'], ok: 1 }, { z: ['S355MC', '2,0 × 85 mm', '499 kg', 'Charge 76988'] }];
+
+// Informationsquellen in der Halle. n = Notiz, die in der Mappe landet.
+export const INFOS = {
+  auftrag: { t: 'Fertigungsauftrag', x: `<dl><dt>Auftrag</dt><dd>FA 26-1184</dd><dt>Teil</dt><dd>Haltewinkel HW-40</dd><dt>Menge</dt><dd>1200 Stück</dd><dt>Werkstoff</dt><dd>DC01 (Kaltband)</dd><dt>Band</dt><dd>2,0 × 85 mm</dd><dt>Werkzeug</dt><dd>FV-1184</dd><dt>Linie</dt><dd>3</dd></dl>`, n: 'FA 26-1184: 1200 Haltewinkel HW-40 aus DC01, Band 2,0 × 85 mm, Werkzeug FV-1184, Linie 3.' },
+  zeichnung: { t: 'Zeichnung HW-40', bild: 1, x: '<p>Beide Schenkel sind außen 40 ± 0,3 mm lang, das Teil ist 30 mm breit. Das Blech ist 2 mm dick, innen ist der Biegeradius 2 mm.</p>', n: 'Schenkel 40 ± 0,3 mm, Breite 30 mm, Blech 2 mm, Innenradius 2 mm.' },
+  werkzeug: { t: 'Werkzeugkarte FV-1184', x: '<p>Folgeverbundwerkzeug mit vier Stationen: lochen, freischneiden, biegen, abtrennen. Bei jedem Hub rückt das Band um eine Teilung weiter.</p><dl><dt>Teilebreite</dt><dd>30 mm</dd><dt>Steg zwischen zwei Teilen</dt><dd>4 mm</dd><dt>Schnittlinie gesamt</dt><dd>240 mm</dd><dt>Hubzahl</dt><dd>höchstens 60 pro Minute empfohlen</dd></dl><p>Vor dem Einbau: Tisch von Spänen befreien. Nach dem Einsetzen: mit dem Drehmomentschlüssel spannen.</p>', n: 'Werkzeug FV-1184: Teilebreite 30 mm, Steg 4 mm, Schnittlinie 240 mm, höchstens 60 Hübe/min. Tisch vorher abfegen, dann einsetzen und spannen.' },
+  betrieb: { t: 'Betriebsanweisung Presse', x: '<p><b>Gefahren:</b> Quetschen im Werkzeugraum, scharfe Kanten, Lärm.</p><p><b>Schutz:</b> Sicherheitsschuhe, Gehörschutz, Schutzbrille, Schnittschutzhandschuhe. Kein Schmuck, keine lose Kleidung.</p><p><b>Vor jedem Eingriff in den Werkzeugraum:</b> Hauptschalter ausschalten und mit dem eigenen Schloss sichern.</p><p><b>Vor dem Start:</b> Not-Halt, Türschalter, Luftdruck (6 bar) und Ölstand prüfen.</p><p><b>Bei Störungen:</b> Presse sichern, Teile nur mit dem Haken lösen, Vorfall melden.</p>', n: 'Vor jedem Eingriff: Hauptschalter aus und abschließen. Vor dem Start: Not-Halt, Türschalter, Luftdruck 6 bar, Ölstand. Bei Stau: Haken benutzen.' },
+  schmier: { t: 'Schmierplan', x: '<dl><dt>Stelle</dt><dd>Zentralschmierung</dd><dt>Öl</dt><dd>CGLP 68</dd><dt>Prüfen</dt><dd>vor jeder Schicht</dd><dt>Stand</dt><dd>zwischen Min und Max</dd></dl><p>Nur das angegebene Öl benutzen.</p>', n: 'Zentralschmierung: nur CGLP 68, Stand zwischen Min und Max.' },
+  coils: { t: 'Coillager', n: 'Im Lager liegen drei Coils. Werkstoff und Banddicke stehen auf dem Anhänger.' },
+  marek: { t: 'Tipp von Marek', n: 'Marek: Last erst anheben, nie über Personen führen. Anschlagmittel vorher ansehen. Stapler fährt nur er.' },
+  jupp: { t: 'Tipp von Jupp', n: 'Jupp: Nach dem Rüsten ist der Schenkel oft zu lang. Wird die Presse warm, wächst das Maß langsam. Deshalb regelmäßig messen.' }
+};
+export const LEITFRAGEN = ['Was soll ich herstellen, wie viel und woraus?', 'Welche Maße sind wichtig und wie genau müssen sie sein?', 'Welche Gefahren gibt es und wie schütze ich mich?', 'Was sagt die Werkzeugkarte über Einbau und Vorschub?', 'Was muss vor dem Start geprüft werden?', 'Worauf achten die erfahrenen Kollegen?'];
+
+export const ABLAUF = ['Coil auswählen und auf die Haspel legen', 'Presse sichern und Werkzeug einbauen', 'Band einfädeln', 'Sicherheit der Anlage prüfen', 'Erststück fertigen und messen', 'Serie fahren und Stichproben ziehen', 'Ergebnis kontrollieren und Schicht übergeben'];
+// Rückfragen von Ayla, wenn Schritt a im Plan erst nach Schritt b steht
+export const RUECKFRAGEN = [
+  [0, 2, 'Du willst das Band einfädeln, bevor das Coil auf der Haspel liegt. Woher kommt dann das Band?'], [1, 2, 'Durch welches Werkzeug willst du das Band führen, wenn noch keins eingebaut ist?'],
+  [2, 4, 'Dein Erststück kommt vor dem Einfädeln. Woraus soll die Presse es stanzen?'], [3, 4, 'Du lässt die Presse laufen, bevor du die Sicherheit geprüft hast. Was kann dabei passieren?'], [1, 3, 'Du prüfst die Anlage und baust danach um. Gilt deine Prüfung dann noch?'],
+  [4, 5, 'Du startest die Serie ohne geprüftes Erststück. Was ist, wenn das Maß nicht stimmt?'], [5, 6, 'Du übergibst, bevor die Serie fertig ist?']];
+
+// Rechenaufgaben mit Tipps, die Schritt für Schritt zur Lösung führen
+export const RECHNEN = {
+  hoechst: { t: 'Höchstmaß', f: 'Wie lang darf ein Schenkel höchstens sein?', e: 'mm', l: 40.3, tol: .001, quelle: 'Zeichnung',
+    tipps: ['Suche in der Zeichnung das Maß für den Schenkel. Was steht hinter dem ±-Zeichen?', 'Die erste Zahl ist das Nennmaß: 40 mm. Die Zahl hinter ± sagt, wie weit das Maß abweichen darf: 0,3 mm.', 'Höchstmaß = Nennmaß + erlaubte Abweichung nach oben.', 'Rechne 40 mm + 0,3 mm.'] },
+  mindest: { t: 'Mindestmaß', f: 'Wie lang muss ein Schenkel mindestens sein?', e: 'mm', l: 39.7, tol: .001, quelle: 'Zeichnung',
+    tipps: ['Du brauchst dieselben zwei Zahlen wie beim Höchstmaß.', 'Mindestmaß = Nennmaß − erlaubte Abweichung nach unten.', 'Rechne 40 mm − 0,3 mm.'] },
+  vorschub: { t: 'Vorschub', f: 'Wie weit muss das Band bei jedem Hub weiterrücken?', e: 'mm', l: 34, tol: .01, bild: 'steg', quelle: 'Werkzeugkarte',
+    tipps: ['Stell dir das Band vor: ein Teil, ein schmaler Steg, das nächste Teil. Wie weit ist es vom Anfang des einen Teils bis zum Anfang des nächsten?', 'Du brauchst zwei Angaben aus der Werkzeugkarte: Teilebreite und Steg.', 'Vorschub = Teilebreite + Steg.', 'Setze ein: 30 mm + 4 mm.'] },
+  zuschnitt: { t: 'Zuschnitt', f: 'Wie lang ist das Blech, bevor es gebogen wird? Runde auf eine Nachkommastelle. So siehst du, ob das 85 mm breite Band reicht.', e: 'mm', l: 76.7, tol: .06, bild: 'winkel', quelle: 'Zeichnung',
+    tipps: ['Zerlege den Winkel in drei Stücke: gerades Stück, Bogen, gerades Stück.', 'Ein gerades Stück ist außen 40 mm lang. Davon gehen Blechdicke (2 mm) und Innenradius (2 mm) ab: 40 − 2 − 2 = 36 mm.', 'In der Mitte des Blechs hat der Bogen den Radius 2 mm + 1 mm = 3 mm. Er ist ein Viertelkreis: Bogenlänge = 2 · π · 3 mm : 4.', 'Der Bogen ist rund 4,7 mm lang.', 'Addiere die drei Stücke: 36 mm + 4,7 mm + 36 mm.'] },
+  kraft: { t: 'Schneidkraft (Zusatzaufgabe)', zusatz: 1, f: 'Welche Kraft braucht das Werkzeug zum Schneiden? Die Scherfestigkeit von DC01 beträgt hier 290 N/mm². Antworte in kN und runde auf ganze Zahlen.', e: 'kN', l: 139, tol: .6, quelle: 'Werkzeugkarte',
+    tipps: ['Je länger die Schnittlinie, je dicker das Blech und je fester der Werkstoff, desto mehr Kraft ist nötig.', 'Schneidkraft = Schnittlinie · Blechdicke · Scherfestigkeit.', 'Setze ein: 240 mm · 2 mm · 290 N/mm². Das Ergebnis hat die Einheit N.', '1000 N sind 1 kN. Teile dein Ergebnis durch 1000.'] }
+};
+
+export const ANSCHLAG = [
+  { id: 'chaken', t: 'C-Haken', x: 'Tragfähigkeit 1000 kg. Prüfplakette bis 09/2027. Keine Risse, Kanten gepolstert.' },
+  { id: 'band', t: 'Hebeband', x: 'Tragfähigkeit 1000 kg. Prüfplakette bis 05/2027. An einer Kante ist das Gewebe eingeschnitten.', w: 'Schau dir die Kante noch mal an. Das Band ist eingeschnitten und kann reißen. Leg es zum Aussortieren hin.' },
+  { id: 'kette', t: 'Rundstahlkette', x: 'Tragfähigkeit 2000 kg. Prüfplakette bis 02/2027. Kein Kantenschutz dabei.', w: 'Ohne Kantenschutz liegt die Kette auf der scharfen Bandkante. Das beschädigt Kette und Coil.' }];
+
+export const ENTDECKEN = {
+  kvp: { t: 'Tafel für Verbesserungen', x: 'Hier hängen Vorschläge aus dem Team, zum Beispiel: „Haken direkt an der Presse aufhängen, spart Wege.“ Was würdest du vorschlagen? Merk es dir für die Auswertung.' },
+  hilfe: { t: 'Erste Hilfe und Feuerlöscher', x: 'Verbandkasten und Feuerlöscher müssen immer frei zugänglich sein. Auch kleine Schnitte trägst du ins Verbandbuch ein.' },
+  schrott: { t: 'Schrottcontainer', x: 'Das Stanzgitter aus DC01 kommt sortenrein in diesen Container. Sauber getrennter Stahlschrott wird wieder eingeschmolzen.' },
+  region: { t: 'Blech und Draht aus dem Sauerland', x: 'Rund um Menden, Hemer, Iserlohn und Altena arbeiten viele Betriebe, die Metall stanzen, biegen oder zu Draht ziehen. In Altena steht das Deutsche Drahtmuseum.' },
+  halle2: { t: 'Halle 2: Kunststoff', x: 'Hier entsteht der Spritzguss. Die Tür ist noch verschlossen.' }
+};
+
+export const WISSEN = [
+  ['Vollständige Handlung', 'Informieren, planen, entscheiden, ausführen, kontrollieren, bewerten. In diesen sechs Schritten bearbeitest du jeden Auftrag.'],
+  ['Folgeverbundwerkzeug', 'Mehrere Arbeitsgänge liegen in einem Werkzeug hintereinander. Bei jedem Hub rückt das Band eine Station weiter.'],
+  ['Scherschneiden', 'Der Stempel staucht den Werkstoff, schert ihn an und trennt ihn durch einen Bruch. Es entsteht kein Span.'],
+  ['Höchstmaß und Mindestmaß', 'Zwischen diesen beiden Grenzen ist ein Teil in Ordnung. Der Abstand zwischen ihnen heißt Toleranz.'],
+  ['Nonius ablesen', 'Die ganzen Millimeter stehen links vom Nullstrich des Nonius. Der Noniusstrich, der genau auf einen Strich darüber trifft, zeigt die Zehntel.'],
+  ['Mittelwert', 'Alle Messwerte addieren und durch die Anzahl der Werte teilen.'],
+  ['Regelkarte', 'Hier trägst du Mittelwerte ein. Über der Warngrenze beobachtest du genauer. Ab der Eingriffsgrenze musst du nachstellen.'],
+  ['Stichprobe', 'Du prüfst nicht jedes Teil, sondern in festen Abständen einige. So erkennst du früh, wenn sich etwas verändert.']];
+
+// Argumente, mit denen die Lernenden ihre eigene Begründung vergleichen
+export const GRUENDE = {
+  folge: ['Zum Einfädeln brauche ich Coil und Werkzeug.', 'Nach dem Umbau prüfe ich die Sicherheit, bevor die Presse läuft.', 'Das Erststück zeigt mir einen Fehler, bevor 1200 Teile falsch sind.'],
+  hub: ['Mehr Hübe bedeuten kürzere Fertigungszeit.', 'Bei zu vielen Hüben klemmen eher Teile.', 'Die Werkzeugkarte empfiehlt höchstens 60 Hübe.'],
+  probe: ['Das Maß wächst, wenn die Presse warm wird.', 'Prüfe ich selten, fällt ein Fehler spät auf.', 'Jede Stichprobe kostet Zeit und Wege.'] };

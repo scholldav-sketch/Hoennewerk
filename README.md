@@ -1,0 +1,23 @@
+# Frühschicht in Menden
+
+3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
+
+## Spielen
+
+https://scholldav-sketch.github.io/Hoennewerk/
+
+Die Adresse funktioniert, sobald GitHub Pages eingeschaltet ist: **Settings > Pages**, Quelle **Deploy from a branch**, Branch `main`, Ordner `/ (root)`, dann **Save**.
+
+Ein Doppelklick auf `index.html` genügt nicht. Das Spiel braucht eine Webadresse.
+
+## Anpassen
+
+- Aufgaben, Tipps, Werte und Notizen: `js/inhalte.js`
+- Fachwörter mit Bild: `js/glossar.js`
+- Der Knopf „Überspringen“ ist hier ausgeschaltet. Er lässt sich im Spiel unter Einstellungen mit „Testmodus einschalten“ aktivieren.
+
+## Daten
+
+Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spieler“ werden nur Codes vorgelesen, die Geräte sind nicht verbunden. Der Anbieter der Webadresse verarbeitet beim Aufruf technische Daten wie die IP-Adresse.
+
+Lizenzen: `lizenzen.txt`. Das Spiel ersetzt keine Unterweisung im Betrieb.
