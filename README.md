@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 1.8.1**
+**Version 1.8.2**
 
 ## Spielen
 
@@ -26,6 +26,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **1.8.2** (27.12.2026): Marek sitzt selbst auf dem Stapler, der Azubi trägt einen blauen Helm
 - **1.8.1** (26.12.2026): Teile liegen auf dem Band, Warnaufsteller richtig herum, Erststück in der Box sichtbar
 - **1.8.0** (26.12.2026): Der Azubi fährt den Stapler selbst, unter Aufsicht
 - **1.7.1** (26.12.2026): Werkzeugeinbau mit Schrittliste, Jupp und Bedienpult nennen den nächsten Schritt
