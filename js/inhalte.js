@@ -1,4 +1,5 @@
 // Fachinhalte der Schicht, Zielgruppe: 1. Ausbildungsjahr.
+export const VERSION = '1.3.0';
 // Hier lassen sich Texte, Werte und Tipps ohne 3D-Kenntnisse ändern.
 export const AUFTRAG = { nr: 'FA 26-1184', teil: 'Haltewinkel HW-40', menge: 1200, werkstoff: 'DC01 (Kaltband)', band: '2,0 × 85 mm', ug: 39.7, og: 40.3 };
 
@@ -24,19 +25,22 @@ export const INFOS = {
   auftrag: { t: 'Fertigungsauftrag', x: `<dl><dt>Auftrag</dt><dd>FA 26-1184</dd><dt>Teil</dt><dd>Haltewinkel HW-40</dd><dt>Menge</dt><dd>1200 Stück</dd><dt>Werkstoff</dt><dd>DC01 (Kaltband)</dd><dt>Band</dt><dd>2,0 × 85 mm</dd><dt>Werkzeug</dt><dd>FV-1184</dd><dt>Linie</dt><dd>3</dd></dl>`, n: 'FA 26-1184: 1200 Haltewinkel HW-40 aus DC01, Band 2,0 × 85 mm, Werkzeug FV-1184, Linie 3.' },
   zeichnung: { t: 'Zeichnung HW-40', bild: 1, x: '<p>Beide Schenkel sind außen 40 ± 0,3 mm lang, das Teil ist 30 mm breit. Das Blech ist 2 mm dick, innen ist der Biegeradius 2 mm.</p>', n: 'Schenkel 40 ± 0,3 mm, Breite 30 mm, Blech 2 mm, Innenradius 2 mm.' },
   werkzeug: { t: 'Werkzeugkarte FV-1184', x: '<p>Folgeverbundwerkzeug mit vier Stationen: lochen, freischneiden, biegen, abtrennen. Bei jedem Hub rückt das Band um eine Teilung weiter.</p><dl><dt>Teilebreite</dt><dd>30 mm</dd><dt>Steg zwischen zwei Teilen</dt><dd>4 mm</dd><dt>Schnittlinie gesamt</dt><dd>240 mm</dd><dt>Hubzahl</dt><dd>höchstens 60 pro Minute empfohlen</dd></dl><p>Vor dem Einbau: Tisch von Spänen befreien. Nach dem Einsetzen: mit dem Drehmomentschlüssel spannen.</p>', n: 'Werkzeug FV-1184: Teilebreite 30 mm, Steg 4 mm, Schnittlinie 240 mm, höchstens 60 Hübe/min. Tisch vorher abfegen, dann einsetzen und spannen.' },
-  betrieb: { t: 'Betriebsanweisung Presse', x: '<p><b>Gefahren:</b> Quetschen im Werkzeugraum, scharfe Kanten, Lärm.</p><p><b>Schutz:</b> Sicherheitsschuhe, Gehörschutz, Schutzbrille, Schnittschutzhandschuhe. Kein Schmuck, keine lose Kleidung.</p><p><b>Vor jedem Eingriff in den Werkzeugraum:</b> Hauptschalter ausschalten und mit dem eigenen Schloss sichern.</p><p><b>Vor dem Start:</b> Not-Halt, Türschalter, Luftdruck (6 bar) und Ölstand prüfen.</p><p><b>Bei Störungen:</b> Presse sichern, Teile nur mit dem Haken lösen, Vorfall melden.</p>', n: 'Vor jedem Eingriff: Hauptschalter aus und abschließen. Vor dem Start: Not-Halt, Türschalter, Luftdruck 6 bar, Ölstand. Bei Stau: Haken benutzen.' },
+  betrieb: { t: 'Betriebsanweisung Presse', x: '<p><b>Gefahren:</b> Quetschen im Werkzeugraum, absinkender Stößel, scharfe Kanten, Lärm.</p><p><b>Schutz:</b> Sicherheitsschuhe, Gehörschutz, Schutzbrille, Schnittschutzhandschuhe. Kein Schmuck, keine lose Kleidung.</p><p><b>Vor Beginn:</b> Sichtprüfung der ganzen Anlage. Bei Mängeln nicht einschalten, sondern melden.</p><p><b>Vor jedem Werkzeugwechsel:</b></p><ol><li>Antrieb ausschalten und warten, bis das Schwungrad steht.</li><li>Hauptschalter ausschalten, mit eigenem Schloss und Namensschild sichern.</li><li>Druckluft absperren und entlüften.</li><li>Stößel mit dem Sicherungsbolzen verriegeln.</li><li>Am Bedienpult prüfen, dass die Presse nicht anläuft.</li></ol><p><b>Nach dem Einrichten:</b> Not-Halt, Türschalter, Luftdruck (6 bar) und Ölstand prüfen. Eine zweite Person kontrolliert die Einrichtung.</p><p><b>Bei Störungen:</b> Hauptschalter abschließen, Stößel verriegeln, Teile nur mit dem Haken lösen, Vorfall melden.</p>', n: 'Zuerst Sichtprüfung. Vor dem Werkzeugwechsel: Antrieb aus und Schwungrad abwarten, Hauptschalter abschließen, Druckluft entlüften, Stößel verriegeln, Anlauf testen. Danach Schutzeinrichtungen prüfen und kontrollieren lassen.' },
   schmier: { t: 'Schmierplan', x: '<dl><dt>Stelle</dt><dd>Zentralschmierung</dd><dt>Öl</dt><dd>CGLP 68</dd><dt>Prüfen</dt><dd>vor jeder Schicht</dd><dt>Stand</dt><dd>zwischen Min und Max</dd></dl><p>Nur das angegebene Öl benutzen.</p>', n: 'Zentralschmierung: nur CGLP 68, Stand zwischen Min und Max.' },
   coils: { t: 'Coillager', n: 'Im Lager liegen drei Coils. Werkstoff und Banddicke stehen auf dem Anhänger.' },
   marek: { t: 'Tipp von Marek', n: 'Marek: Last erst anheben, nie über Personen führen. Anschlagmittel vorher ansehen. Stapler fährt nur er.' },
   jupp: { t: 'Tipp von Jupp', n: 'Jupp: Nach dem Rüsten ist der Schenkel oft zu lang. Wird die Presse warm, wächst das Maß langsam. Deshalb regelmäßig messen.' }
 };
-export const LEITFRAGEN = ['Was soll ich herstellen, wie viel und woraus?', 'Welche Maße sind wichtig und wie genau müssen sie sein?', 'Welche Gefahren gibt es und wie schütze ich mich?', 'Was sagt die Werkzeugkarte über Einbau und Vorschub?', 'Was muss vor dem Start geprüft werden?', 'Worauf achten die erfahrenen Kollegen?'];
+export const LEITFRAGEN = ['Was soll ich herstellen, wie viel und woraus?', 'Welche Maße sind wichtig und wie genau müssen sie sein?', 'Welche Gefahren gibt es und wie schütze ich mich?', 'Wie sichere ich die Presse, bevor ich hineingreife?', 'Was sagt die Werkzeugkarte über Einbau und Vorschub?', 'Was muss vor dem Start geprüft werden?', 'Worauf achten die erfahrenen Kollegen?'];
 
-export const ABLAUF = ['Coil auswählen und auf die Haspel legen', 'Presse sichern und Werkzeug einbauen', 'Band einfädeln', 'Sicherheit der Anlage prüfen', 'Erststück fertigen und messen', 'Serie fahren und Stichproben ziehen', 'Ergebnis kontrollieren und Schicht übergeben'];
-// Rückfragen von Ayla, wenn Schritt a im Plan erst nach Schritt b steht
+export const ABLAUF = ['Coil auswählen und auf die Haspel legen', 'Werkzeug einbauen und spannen', 'Band einfädeln', 'Schutzeinrichtungen prüfen, Einrichtung kontrollieren lassen', 'Erststück fertigen und messen', 'Serie fahren und Stichproben ziehen', 'Ergebnis kontrollieren und Schicht übergeben', 'Sichtprüfung der Anlage', 'Presse stillsetzen, ausschalten, abschließen und Stößel sichern'];
+export const FOLGE = [7, 0, 8, 1, 2, 3, 4, 5, 6]; // eine von mehreren richtigen Reihenfolgen
+// Rückfrage, wenn Schritt a im Plan erst nach Schritt b steht
 export const RUECKFRAGEN = [
+  [7, 0, 'Du arbeitest an der Anlage, bevor du sie angesehen hast. Was ist, wenn etwas beschädigt ist oder jemand etwas liegen gelassen hat?'], [7, 8, 'Bevor du etwas schaltest, schaust du dir die Anlage an. Woran erkennst du sonst einen Schaden?'],
+  [8, 1, 'Du greifst in die Presse, bevor sie gesichert ist. Was passiert mit deiner Hand, wenn der Stößel absinkt oder jemand einschaltet?'],
   [0, 2, 'Du willst das Band einfädeln, bevor das Coil auf der Haspel liegt. Woher kommt dann das Band?'], [1, 2, 'Durch welches Werkzeug willst du das Band führen, wenn noch keins eingebaut ist?'],
-  [2, 4, 'Dein Erststück kommt vor dem Einfädeln. Woraus soll die Presse es stanzen?'], [3, 4, 'Du lässt die Presse laufen, bevor du die Sicherheit geprüft hast. Was kann dabei passieren?'], [1, 3, 'Du prüfst die Anlage und baust danach um. Gilt deine Prüfung dann noch?'],
+  [2, 3, 'Das Band gehört zur Einrichtung. Was soll die zweite Person kontrollieren, wenn es noch fehlt?'], [1, 3, 'Du prüfst die Schutzeinrichtungen und baust danach um. Gilt deine Prüfung dann noch?'], [2, 4, 'Dein Erststück kommt vor dem Einfädeln. Woraus soll die Presse es stanzen?'], [3, 4, 'Du lässt die Presse laufen, bevor Not-Halt und Schutztür geprüft sind. Was kann dabei passieren?'],
   [4, 5, 'Du startest die Serie ohne geprüftes Erststück. Was ist, wenn das Maß nicht stimmt?'], [5, 6, 'Du übergibst, bevor die Serie fertig ist?']];
 
 // Rechenaufgaben mit Tipps, die Schritt für Schritt zur Lösung führen
@@ -68,6 +72,8 @@ export const ENTDECKEN = {
 
 export const WISSEN = [
   ['Vollständige Handlung', 'Informieren, planen, entscheiden, ausführen, kontrollieren, bewerten. In diesen sechs Schritten bearbeitest du jeden Auftrag.'],
+  ['Presse sichern', 'Eine ausgeschaltete Presse ist noch nicht sicher. Das Schwungrad läuft nach, in Leitungen steht Druck und der Stößel kann durch sein Gewicht absinken. Deshalb: abschalten, abschließen, Restenergie beseitigen, Stößel verriegeln, prüfen.'],
+  ['Vier-Augen-Prinzip', 'Wer eine Presse einrichtet, lässt die Einrichtung von einer zweiten, beauftragten Person kontrollieren.'],
   ['Folgeverbundwerkzeug', 'Mehrere Arbeitsgänge liegen in einem Werkzeug hintereinander. Bei jedem Hub rückt das Band eine Station weiter.'],
   ['Scherschneiden', 'Der Stempel staucht den Werkstoff, schert ihn an und trennt ihn durch einen Bruch. Es entsteht kein Span.'],
   ['Höchstmaß und Mindestmaß', 'Zwischen diesen beiden Grenzen ist ein Teil in Ordnung. Der Abstand zwischen ihnen heißt Toleranz.'],
@@ -78,7 +84,7 @@ export const WISSEN = [
 
 // Argumente, mit denen die Lernenden ihre eigene Begründung vergleichen
 export const GRUENDE = {
-  folge: ['Zum Einfädeln brauche ich Coil und Werkzeug.', 'Nach dem Umbau prüfe ich die Sicherheit, bevor die Presse läuft.', 'Das Erststück zeigt mir einen Fehler, bevor 1200 Teile falsch sind.'],
+  folge: ['Zum Einfädeln brauche ich Coil und Werkzeug.', 'Ich sichere Strom, Druckluft und Stößel, bevor ich in die Presse greife.', 'Das Erststück zeigt mir einen Fehler, bevor 1200 Teile falsch sind.'],
   hub: ['Mehr Hübe bedeuten kürzere Fertigungszeit.', 'Bei zu vielen Hüben klemmen eher Teile.', 'Die Werkzeugkarte empfiehlt höchstens 60 Hübe.'],
   probe: ['Das Maß wächst, wenn die Presse warm wird.', 'Prüfe ich selten, fällt ein Fehler spät auf.', 'Jede Stichprobe kostet Zeit und Wege.'] };
 
@@ -86,3 +92,10 @@ export const GRUENDE = {
 export const FERTIGUNG = {
   hub: { 40: [1, 'Das schont Werkzeug und Presse, dauert aber länger.'], 60: [1, 'Das ist die höchste Hubzahl, die die Werkzeugkarte empfiehlt.'], 80: [0, 'Schau in die Werkzeugkarte: Welche Hubzahl empfiehlt sie höchstens?'] },
   probe: { 100: [1, 'Du prüfst sehr genau, bist aber oft unterwegs.'], 200: [1, 'So bemerkst du Änderungen rechtzeitig und hast Zeit für die Anlage.'], 600: [0, 'Das Maß wächst während der Serie. Bei 600 Teilen Abstand merkst du es zu spät.'] } };
+
+// Sichtprüfung der Anlage: Stelle, Befund. mangel = etwas, das auffallen soll
+export const SICHT = {
+  haspel: { t: 'Haspel', x: 'Der Dorn ist sauber, die Spannsegmente sitzen fest. Keine Risse.' },
+  vorschub: { t: 'Richtmaschine und Vorschub', x: 'Der Schutzzaun ist geschlossen und verschraubt. Auf den Rollen liegen keine Fremdteile.' },
+  leitung: { t: 'Schläuche und Leitungen', x: 'Die Schläuche sind nicht geknickt oder porös. Du hörst kein Zischen.' },
+  presse: { t: 'Presse und Werkzeugraum', mangel: 1, x: 'Rahmen und Schrauben sehen gut aus. Aber hinter der Schutztür liegt ein Schraubenschlüssel auf dem Pressentisch.' } };

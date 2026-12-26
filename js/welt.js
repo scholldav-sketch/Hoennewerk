@@ -2,7 +2,7 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import * as X from './textur.js?v=2612261908';
+import * as X from './textur.js?v=2612261920';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 
 export async function bau(scene, stufe, melde) {
@@ -105,6 +105,8 @@ export async function bau(scene, stufe, melde) {
   { const [u, o] = wkz(); W.wu = u.fertig(P.G); W.wu.position.y = 1.13; W.wo = o.fertig(P.ram); W.wo.position.y = -.45; const [u4, o4] = wkz(); u4.fertig(P4.G).position.y = 1.13; o4.fertig(P4.ram).position.y = -.45; }
   // Schutztür (gleitet nach oben)
   { const d = new Bau(); d.b(m.gelb, 1.85, .06, .05, 0, .72, 0).b(m.gelb, 1.85, .06, .05, 0, -.72, 0).b(m.gelb, .06, 1.5, .05, -.92, 0, 0).b(m.gelb, .06, 1.5, .05, .92, 0, 0).b(m.glas, 1.8, 1.44, .02, 0, 0, 0).b(m.dunkel, .3, .05, .06, 0, -.6, .05); W.tuer = d.fertig(P.G); W.tuer.position.set(0, 1.86, 1.0); W.tuer.userData.zu = 1.86; const g = new T.Mesh(new T.PlaneGeometry(1.8, 1.44), m.glas); g.position.set(0, 1.9, 1); P4.G.add(g); }
+  // Sicherung: Bolzen für den Stößel, Schloss am Hauptschalter, vergessener Schlüssel, Ständer der Haspel
+  { const b = new Bau(); for (const a of [-1, 1]) b.c(m.rot, .055, .52, a * 1.0, 2.19, .55, 'x').c(m.rot, .1, .05, a * 1.36, 2.19, .55, 'x').b(m.warn, .1, .16, .01, a * 1.36, 2.02, .56); W.riegel = b.fertig(P.G); W.riegel.visible = false; const c = new Bau(); c.b(m.rot, .075, .085, .035, .95, 1.17, -1.04, .008).g(m.chrom, new T.TorusGeometry(.028, .008, 8, 16, PI), .95, 1.21, -1.04).b(m.papier, .09, .13, .004, 1.04, 1.11, -1.05, 0, 0, 0, .12); W.schloss = c.fertig(scene); W.schloss.visible = false; const d = new Bau(); d.b(m.chrom, .26, .02, .035, 0, 0, 0, .006, 0, .4).b(m.chrom, .06, .022, .075, .14, 0, -.06, .008, 0, .4); W.vergessen = d.fertig(P.G); W.vergessen.position.set(.35, 1.1, .42); }
   // Vorschub
   h.b(m.dunkel, .7, .9, .8, -4, .45, -3, .04).b(m.hell, .62, .24, .6, -4, 1.02, -3, .03).b(m.hell, .62, .2, .6, -4, 1.52, -3, .03).c(m.chrom, .06, .4, -4.1, 1.225, -3, 'z').c(m.chrom, .06, .4, -4.1, 1.355, -3, 'z').b(m.gelb, .1, .12, .1, -3.9, 1.68, -3, .02);
   // Rutsche und Förderband
@@ -152,6 +154,7 @@ export async function bau(scene, stufe, melde) {
   // ---------- Schilder ----------
   const HB = X.schild([['Hönnewerk Stanztechnik', 150]], { bg: '#e8eae5', fg: '#1d6470', w: 1600, h: 220 }); tafel(HB, 5.3, .73, 2.95, 3.85, -10.98);
   tafel(X.schild([['Menden im Sauerland', 70]], { bg: '#e8eae5', fg: '#4b5557', w: 1000, h: 120 }), 2.6, .31, 2.95, 3.25, -10.98);
+  tafel(X.cv(512, 512, g => X.logo(g, 512)), .84, .84, 2.95, 4.68, -10.98, 0, { alpha: 1 });
   tafel(X.schild([['3', 230]], { bg: '#f0b800', w: 256, h: 256 }), .8, .8, -2.9, 3.95, -2.0); tafel(X.schild([['1250 kN', 90]], { bg: '#dfe1dc', w: 512, h: 180 }), 1, .34, -1.75, 3.95, -2.0);
   tafel(X.schild([['4', 230]], { bg: '#f0b800', w: 256, h: 256 }), .8, .8, 8.1, -2.45 + 6.4, -5.4);
   ['hand', 'ohr', 'brille', 'schuh'].forEach((a, i) => { tafel(X.zeichen(a), .2, .2, -3.12, 2.75 - i * .24, -2.045, 0, { alpha: 1 }); tafel(X.zeichen(a), .38, .38, 11.2 - i * .45, 2.1, 10.96, PI, { alpha: 1 }); });

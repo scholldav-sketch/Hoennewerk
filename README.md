@@ -2,6 +2,8 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
+**Version 1.3.0**
+
 ## Spielen
 
 https://scholldav-sketch.github.io/Hoennewerk/
@@ -19,5 +21,11 @@ Ein Doppelklick auf `index.html` genügt nicht. Das Spiel braucht eine Webadress
 ## Daten
 
 Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spieler“ werden nur Codes vorgelesen, die Geräte sind nicht verbunden. Der Anbieter der Webadresse verarbeitet beim Aufruf technische Daten wie die IP-Adresse.
+
+## Versionen
+
+Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
+
+- **1.3.0** (26.12.2026): Sichtprüfung und Sichern der Presse vor dem Werkzeugeinbau, Kontrolle durch eine zweite Person, Logo, Versionsnummer
 
 Lizenzen: `lizenzen.txt`. Das Spiel ersetzt keine Unterweisung im Betrieb.

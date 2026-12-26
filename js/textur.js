@@ -55,3 +55,6 @@ export function himmel() { // Morgen über dem Hönnetal, stilisiert
     g.fillStyle = '#b9aa95'; g.fillRect(996, h * .80 - 62, 24, 80); g.fillStyle = '#43545a'; g.beginPath(); g.moveTo(992, h * .80 - 62); g.lineTo(1008, h * .80 - 122); g.lineTo(1024, h * .80 - 62); g.fill();
     g.fillStyle = '#3c4d3d'; g.fillRect(0, h * .87, w, h); });
 }
+
+export function logo(g, n) { // Zeichen des Hönnewerks: H als Pressenrahmen, zwei Punkte, gebogenes Blech
+  const e = n / 100; g.save(); g.scale(e, e); g.fillStyle = '#0c4650'; g.beginPath(); g.roundRect(0, 0, 100, 100, 21); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(20, 27, 14, 56, 2.5); g.roundRect(66, 27, 14, 56, 2.5); g.fill(); g.fillStyle = '#f0b800'; g.fillRect(34, 44, 32, 13); g.beginPath(); g.moveTo(44, 57); g.lineTo(56, 57); g.lineTo(53, 64); g.lineTo(47, 64); g.fill(); g.beginPath(); g.arc(41, 23, 6.2, 0, 7); g.arc(59, 23, 6.2, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 6; g.lineJoin = 'round'; g.beginPath(); g.moveTo(41, 70); g.lineTo(41, 80); g.lineTo(60, 80); g.stroke(); g.restore(); }
