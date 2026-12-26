@@ -4,10 +4,10 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { bau } from './welt.js';
-import { AUFTRAG as A, STUFEN, PSA, COILS, INFOS, LEITFRAGEN, ABLAUF, RUECKFRAGEN, RECHNEN, ANSCHLAG, ENTDECKEN, WISSEN, GRUENDE, FERTIGUNG } from './inhalte.js';
-import { GLOSSAR, markiere } from './glossar.js';
-import { kodiere, dekodiere, teamCode, sauber, streu, NAMEN } from './team.js';
+import { bau } from './welt.js?v=2612261905';
+import { AUFTRAG as A, STUFEN, PSA, COILS, INFOS, LEITFRAGEN, ABLAUF, RUECKFRAGEN, RECHNEN, ANSCHLAG, ENTDECKEN, WISSEN, GRUENDE, FERTIGUNG } from './inhalte.js?v=2612261905';
+import { GLOSSAR, markiere } from './glossar.js?v=2612261905';
+import { kodiere, dekodiere, teamCode, sauber, streu, NAMEN } from './team.js?v=2612261905';
 
 const $ = i => document.getElementById(i), grob = matchMedia('(pointer:coarse)').matches, V = (x, y, z) => new T.Vector3(x, y, z), kl = T.MathUtils.clamp;
 const de = (n, s = 1) => n.toLocaleString('de-DE', { minimumFractionDigits: s, maximumFractionDigits: s });
