@@ -2,7 +2,7 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import * as X from './textur.js?v=2612262332';
+import * as X from './textur.js?v=2612262338';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 
 export async function bau(scene, stufe, melde) {
@@ -152,7 +152,7 @@ export async function bau(scene, stufe, melde) {
   h.b(m.rot, .9, .7, .5, -6.2, .55, .35, .03).b(m.dunkel, .94, .04, .54, -6.2, .92, .35, .01); for (let i = 0; i < 4; i++) h.b(m.alu, .7, .02, .02, -6.2, .33 + i * .15, .61); for (const x of [-6.55, -5.85]) for (const z of [.15, .55]) h.c(m.gummi, .07, .05, x, .1, z, 'z'); wand(-6.7, -5.7, .05, .65);
   h.b(m.petrol, 1.9, .08, .08, -8.6, 1.9, 10.2).b(m.petrol, .08, 1.95, .08, -9.5, .97, 10.2).b(m.petrol, .08, 1.95, .08, -7.7, .97, 10.2).b(m.petrol, 1.9, .06, .5, -8.6, .05, 10.2); h.b(m.gelb, .1, .9, .1, -9.1, 1.3, 10.15, .02).b(m.gelb, .1, .1, .1, -9.1, 1.8, 10.1).b(m.gelb, .42, .1, .1, -8.93, .88, 10.15, .02).b(m.gelb, .34, .1, .1, -8.97, 1.7, 10.15, .02).b(m.orange, .09, 1.2, .02, -8.45, 1.25, 10.15).b(m.orange, .09, 1.2, .02, -8.35, 1.2, 10.13); for (let i = 0; i < 16; i++) h.b(m.stahl, .05, .075, .02, -7.95 + (i % 2) * .012, 1.8 - i * .07, 10.15, 0, 0, i % 2 ? PI / 2 : 0); wand(-9.6, -7.6, 9.9, 10.6);
   h.b(m.blau, .9, 1.7, .5, 1.3, .85, 6.5, .02).b(m.dunkel, .015, 1.5, .01, 1.3, .85, 6.245).b(m.alu, .03, .14, .03, 1.22, .95, 6.24); wand(.8, 1.8, 6.2, 6.8);
-  h.b(m.dunkel, 1.5, .1, .95, -3.5, .42, .75, .01); for (const x of [-4.1, -2.9]) for (const z of [.4, 1.1]) h.b(m.dunkel, .06, .36, .06, x, .22, z).c(m.gummi, .07, .06, x, .07, z, 'z'); h.b(m.gelb, .05, .7, .8, -4.25, .8, .75, .02); wand(-4.3, -2.7, .2, 1.3);
+  { const h = new Bau(); h.b(m.dunkel, 1.5, .1, .95, -3.5, .42, .75, .01).b(m.holz, .12, .13, .86, -3.95, .535, .75, .01).b(m.holz, .12, .13, .86, -2.95, .535, .75, .01); for (const x of [-4.1, -2.9]) for (const z of [.4, 1.1]) h.b(m.dunkel, .06, .36, .06, x, .22, z).c(m.gummi, .07, .06, x, .07, z, 'z'); h.b(m.gelb, .05, .7, .8, -4.25, .8, .75, .02); wand(-4.3, -2.7, .2, 1.3); W.wagenHit = W.hit[W.hit.length - 1]; W.rollwagen = h.fertig(scene); }
   // Hof: Schrottcontainer, Bank, Zaun, Bäume
   h.b(m.orange, 3.4, .12, 2, 23.5, .3, -10.6, .02); for (const z of [-11.6, -9.6]) { h.b(m.orange, 3.4, 1.5, .08, 23.5, 1.05, z, .02); for (let i = 0; i < 6; i++) h.b(m.orange, .08, 1.5, .08, 22 + i * .6, 1.05, z + Math.sign(z + 10.6) * .07); } for (const x of [21.8, 25.2]) h.b(m.orange, .08, 1.5, 2, x, 1.05, -10.6, .02); wand(21.6, 25.4, -11.8, -9.4);
   for (let i = 0; i < 70; i++) h.b(m.stahl, .1 + X.rnd() * .5, .012, .05 + X.rnd() * .2, 22.1 + X.rnd() * 2.8, 1.25 + X.rnd() * .25, -11.4 + X.rnd() * 1.6, 0, X.rnd() * 2 - 1, X.rnd() * 3, X.rnd() * 2 - 1);
@@ -187,7 +187,7 @@ export async function bau(scene, stufe, melde) {
   tafel(X.schild([['Verbesserungen', 58], ['Was fällt dir auf?', 44]], { bg: '#f0b800', h: 360 }), 1.3, .91, 12.6, 1.7, -10.97); tafel(X.schild([['+', 230]], { bg: '#1f8f4e', fg: '#fff', w: 256 }), .34, .34, 17.66, 1.9, 2.2, -PI / 2);
   tafel(X.schild([['Blech und Draht', 66], ['aus dem Sauerland', 56]], { bg: '#1d6470', fg: '#fff', h: 316 }), 1.62, 1, 26.2, 1.55, 3.37, PI); tafel(X.schild([['Stahlschrott DC01', 58]], { bg: '#fff', h: 130 }), 1.4, .36, 23.5, 1.2, -9.42);
   // Werkzeug auf dem Rollwagen, Kleinteile
-  { const [u, o] = wkz(), g = new T.Group(); u.fertig(g); o.fertig(g).position.y = .5; g.position.set(-3.45, .53, .75); scene.add(g); W.wkzWagen = g; }
+  { const [u, o] = wkz(), g = new T.Group(); u.fertig(g); o.fertig(g).position.y = .5; g.position.set(-3.45, .66, .75); scene.add(g); W.wkzWagen = g; }
   { const d = {}, mk = (n, f, x, z, y = .95) => { const b = new Bau(); f(b); const g = b.fertig(scene); g.position.set(x, y, z); d[n] = g; }; mk('besen', b => b.b(m.holz, .3, .05, .05, 0, .02, 0, .01).b(m.gummi, .28, .05, .04, 0, -.0, .03), -6.45, .3); mk('schluessel', b => b.c(m.chrom, .014, .42, 0, .02, 0, 'x').c(m.gummi, .02, .13, .17, .02, 0, 'x').c(m.chrom, .03, .05, -.21, .03, 0), -6.05, .22); mk('haken', b => b.c(m.gelb, .012, .5, 0, .02, 0, 'x').b(m.stahl, .015, .015, .07, -.25, .02, .03), -6.1, .48); W.dinge = d; }
   { const b = new Bau(); for (const s of [-1, 1]) b.b(m.gelb, .32, .62, .015, 0, .31, s * .09, 0, s * .25); W.aufsteller = b.fertig(scene); W.aufsteller.position.set(1.2, 0, 2.7); W.aufsteller.visible = false; const s = tafel(X.zeichen('hand'), .01, .01, 0, -5, 0); s.visible = false; const f = new T.Mesh(new T.CircleGeometry(1, 40), M({ color: '#b9a27c', roughness: 1, polygonOffset: true, polygonOffsetFactor: -6 })); f.rotation.x = -PI / 2; f.position.set(2.2, .014, 2.7); f.receiveShadow = true; f.visible = false; scene.add(f); W.binder = f; }
   // Gabelstapler
@@ -260,7 +260,9 @@ export async function bau(scene, stufe, melde) {
     const [r, g, gr] = P.amp; r.material.emissiveIntensity = z.alarm ? (Math.sin(T0 * 8) > 0 ? 4 : .1) : .05; g.material.emissiveIntensity = !z.lauf && !z.alarm ? 2.5 : .05; gr.material.emissiveIntensity = z.lauf ? 3 : .05; P4.amp[2].material.emissiveIntensity = 3;
     const zu = W.tuer.userData.zu; W.tuer.position.y += ((W.tuerAuf ? zu + 1.15 : zu) - W.tuer.position.y) * Math.min(1, dt * 4); };
   // Tragkonsolen mit Rollen vor der Presse, nur beim Werkzeugwechsel eingehängt
-  { const b = new Bau(); for (const a of [-.42, .42]) { b.b(m.hell, .13, .1, .98, -2 + a, 1.005, -1.57, .01).b(m.dunkel, .07, .3, .06, -2 + a, .84, -2.0, 0, .5); for (let i = 0; i < 9; i++) b.c(m.chrom, .024, .1, -2 + a, 1.057, -1.14 - i * .105, 'x', .024, 12); } W.konsolen = b.fertig(scene); W.konsolen.visible = false; W.wkzOrt = [-3.45, .53, .75]; }
+  { const b = new Bau(); for (const a of [-.42, .42]) { b.b(m.hell, .13, .1, .98, -2 + a, 1.005, -1.57, .01).b(m.dunkel, .07, .3, .06, -2 + a, .84, -2.0, 0, .5); for (let i = 0; i < 9; i++) b.c(m.chrom, .024, .1, -2 + a, 1.057, -1.14 - i * .105, 'x', .024, 12); } W.konsolen = b.fertig(scene); W.konsolen.visible = false; W.wkzOrt = [-3.45, .66, .75];
+    // Fahrspur auf dem Boden: zeigt, wohin der Stapler soll
+    const sp = X.cv(256, 512, g => { g.clearRect(0, 0, 256, 512); g.strokeStyle = '#ffd21f'; g.lineWidth = 12; g.strokeRect(8, 8, 240, 496); g.fillStyle = '#ffd21f55'; g.fillRect(8, 8, 240, 496); g.fillStyle = '#ffd21f'; for (const y of [60, 200, 340]) { g.beginPath(); g.moveTo(128, y); g.lineTo(210, y + 80); g.lineTo(210, y + 120); g.lineTo(128, y + 40); g.lineTo(46, y + 120); g.lineTo(46, y + 80); g.fill(); } }); W.spur = new T.Mesh(new T.PlaneGeometry(1.15, 2.3), new T.MeshBasicMaterial({ map: t(sp), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -8 })); W.spur.rotation.x = -PI / 2; W.spur.position.set(-3.45, .02, 2.4); W.spur.visible = false; scene.add(W.spur); }
   W.werkzeugDrin = (an) => { W.wu.visible = W.wo.visible = !!an; W.wkzWagen.visible = !an; }; { const l = W.leute.jupp; if (l) l.runde = [[[7.4, -3], [13.8, -4.6 + 3], [14.2, -7.9]], [[13.8, -1.6], [7.4, -3], [7.6, -4.2]]]; }
   W.bandDrin = (an) => { W.band.visible = an; };
   return W;
