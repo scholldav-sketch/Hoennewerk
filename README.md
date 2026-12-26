@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 1.8.2**
+**Version 2.0.0**
 
 ## Spielen
 
@@ -16,6 +16,8 @@ Ein Doppelklick auf `index.html` genügt nicht. Das Spiel braucht eine Webadress
 
 - Aufgaben, Tipps, Werte und Notizen: `js/inhalte.js`
 - Fachwörter mit Bild: `js/glossar.js`
+- Werkhof und Landschaft: `js/hof.js`, freies Spiel: `js/arcade.js`, Stimmen: `js/stimme.js`
+- Arcade für den Unterricht ausblenden: `?arcade=0` an die Adresse hängen
 - Der Knopf „Überspringen“ ist hier ausgeschaltet. Er lässt sich im Spiel unter Einstellungen mit „Testmodus einschalten“ aktivieren.
 
 ## Daten
@@ -26,6 +28,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **2.0.0** (27.12.2026): Neuer Werkhof mit Landschaft, Arcade-Modus, Stimmen für Ayla, Marek und Jupp, genormte Sicherheitszeichen (ISO 7010)
 - **1.8.2** (27.12.2026): Marek sitzt selbst auf dem Stapler, der Azubi trägt einen blauen Helm
 - **1.8.1** (26.12.2026): Teile liegen auf dem Band, Warnaufsteller richtig herum, Erststück in der Box sichtbar
 - **1.8.0** (26.12.2026): Der Azubi fährt den Stapler selbst, unter Aufsicht
