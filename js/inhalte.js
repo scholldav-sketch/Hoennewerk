@@ -81,3 +81,8 @@ export const GRUENDE = {
   folge: ['Zum Einfädeln brauche ich Coil und Werkzeug.', 'Nach dem Umbau prüfe ich die Sicherheit, bevor die Presse läuft.', 'Das Erststück zeigt mir einen Fehler, bevor 1200 Teile falsch sind.'],
   hub: ['Mehr Hübe bedeuten kürzere Fertigungszeit.', 'Bei zu vielen Hüben klemmen eher Teile.', 'Die Werkzeugkarte empfiehlt höchstens 60 Hübe.'],
   probe: ['Das Maß wächst, wenn die Presse warm wird.', 'Prüfe ich selten, fällt ein Fehler spät auf.', 'Jede Stichprobe kostet Zeit und Wege.'] };
+
+// Rückmeldung zu den Entscheidungen an der Planungstafel: [passt?, Erklärung]
+export const FERTIGUNG = {
+  hub: { 40: [1, 'Das schont Werkzeug und Presse, dauert aber länger.'], 60: [1, 'Das ist die höchste Hubzahl, die die Werkzeugkarte empfiehlt.'], 80: [0, 'Schau in die Werkzeugkarte: Welche Hubzahl empfiehlt sie höchstens?'] },
+  probe: { 100: [1, 'Du prüfst sehr genau, bist aber oft unterwegs.'], 200: [1, 'So bemerkst du Änderungen rechtzeitig und hast Zeit für die Anlage.'], 600: [0, 'Das Maß wächst während der Serie. Bei 600 Teilen Abstand merkst du es zu spät.'] } };
