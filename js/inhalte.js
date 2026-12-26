@@ -1,5 +1,5 @@
 // Fachinhalte der Schicht, Zielgruppe: 1. Ausbildungsjahr.
-export const VERSION = '1.5.0';
+export const VERSION = '1.5.1';
 // Hier lassen sich Texte, Werte und Tipps ohne 3D-Kenntnisse ändern.
 export const AUFTRAG = { nr: 'FA 26-1184', teil: 'Haltewinkel HW-40', menge: 1200, werkstoff: 'DC01 (Kaltband)', band: '2,0 × 85 mm', ug: 39.7, og: 40.3 };
 
@@ -29,7 +29,7 @@ export const INFOS = {
   schmier: { t: 'Schmierplan', x: '<dl><dt>Stelle</dt><dd>Zentralschmierung</dd><dt>Öl</dt><dd>CGLP 68</dd><dt>Prüfen</dt><dd>vor jeder Schicht</dd><dt>Stand</dt><dd>zwischen Min und Max</dd></dl><p>Nur das angegebene Öl benutzen.</p>', n: 'Zentralschmierung: nur CGLP 68, Stand zwischen Min und Max.' },
   coils: { t: 'Coillager', n: 'Im Lager liegen drei Coils. Werkstoff und Banddicke stehen auf dem Anhänger.' },
   marek: { t: 'Tipp von Marek', n: 'Marek: Last erst anheben, nie über Personen führen. Anschlagmittel vorher ansehen. Stapler fährt nur er.' },
-  jupp: { t: 'Tipp von Jupp', n: 'Jupp: Nach dem Rüsten ist der Schenkel oft zu lang. Wird die Presse warm, wächst das Maß langsam. Deshalb regelmäßig messen.' }
+  jupp: { t: 'Tipp von Jupp', n: 'Jupp: Nach dem Rüsten ist der Schenkel oft zu lang. Wird die Presse warm, wächst das Maß: in 200 Teilen um etwa 0,05 mm. Zwischen zwei Stichproben sollten es höchstens 0,1 mm sein.' }
 };
 export const LEITFRAGEN = ['Was soll ich herstellen, wie viel und woraus?', 'Welche Maße sind wichtig und wie genau müssen sie sein?', 'Welche Gefahren gibt es und wie schütze ich mich?', 'Wie sichere ich die Presse, bevor ich hineingreife?', 'Was sagt die Werkzeugkarte über Einbau und Vorschub?', 'Was muss vor dem Start geprüft werden?', 'Worauf achten die erfahrenen Kollegen?'];
 
@@ -90,8 +90,12 @@ export const GRUENDE = {
 
 // Rückmeldung zu den Entscheidungen an der Planungstafel: [passt?, Erklärung]
 export const FERTIGUNG = {
-  hub: { 40: [1, 'Das schont Werkzeug und Presse, dauert aber länger.'], 60: [1, 'Das ist die höchste Hubzahl, die die Werkzeugkarte empfiehlt.'], 80: [0, 'Schau in die Werkzeugkarte: Welche Hubzahl empfiehlt sie höchstens?'] },
-  probe: { 100: [1, 'Du prüfst sehr genau, bist aber oft unterwegs.'], 200: [1, 'So bemerkst du Änderungen rechtzeitig und hast Zeit für die Anlage.'], 600: [0, 'Das Maß wächst während der Serie. Bei 600 Teilen Abstand merkst du es zu spät.'] } };
+  hub: { 40: [1, 'Die Presse bleibt unter der Grenze von 60 Hüben. Die Serie dauert dafür 30 Minuten.'], 60: [1, 'Das ist die höchste Hubzahl, die die Werkzeugkarte empfiehlt. Die Serie dauert 20 Minuten.'], 80: [0, 'Die Werkzeugkarte empfiehlt höchstens 60 Hübe pro Minute.'] },
+  probe: { 100: [1, 'In 100 Teilen ändert sich das Maß nur um etwa 0,025 mm. Du prüfst sehr genau, bist aber oft unterwegs.'], 200: [1, 'In 200 Teilen ändert sich das Maß um etwa 0,05 mm. Das bemerkst du rechtzeitig.'], 600: [0, 'In 600 Teilen ändert sich das Maß um etwa 0,15 mm. Erlaubt sind höchstens 0,1 mm zwischen zwei Stichproben.'] } };
+// Angaben und Tipps, mit denen sich beide Entscheidungen herleiten lassen
+export const ENTSCHEID = {
+  hub: { t: 'Wie schnell soll die Presse laufen?', quelle: 'Werkzeugkarte', info: 'werkzeug', n: 'Auftrag: 1200 Teile, ein Teil pro Hub. Das Werkzeug FV-1184 ist für höchstens 60 Hübe pro Minute empfohlen.', tipps: ['Vergleiche jede Hubzahl mit der Empfehlung auf der Werkzeugkarte. Welche liegt darüber?', 'Laufzeit = Stückzahl : Hübe pro Minute. Wie lange dauert die Serie bei 40, bei 60 und bei 80 Hüben?', 'Eine kurze Laufzeit nützt nichts, wenn Teile klemmen. Zwei der drei Hubzahlen passen, du musst deine Wahl nur begründen.'] },
+  probe: { t: 'Wie oft ziehst du eine Stichprobe?', quelle: 'Jupp', info: 'jupp', n: 'Wird die Presse warm, wächst das Maß: in 200 Teilen um etwa 0,05 mm. Zwischen zwei Stichproben sollten es höchstens 0,1 mm sein.', tipps: ['Rechne für jeden Abstand aus, um wie viel das Maß bis zur nächsten Stichprobe wächst.', '200 Teile: 0,05 mm. 600 Teile sind dreimal so viele. Um wie viel wächst das Maß dann?', 'Vergleiche dein Ergebnis mit 0,1 mm. Zwei der drei Abstände passen, du musst deine Wahl nur begründen.'] } };
 
 // Sichtprüfung der Anlage: Stelle, Befund. mangel = etwas, das auffallen soll
 export const SICHT = {
