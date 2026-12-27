@@ -1,5 +1,5 @@
 // Fachinhalte der Schicht, Zielgruppe: 1. Ausbildungsjahr.
-export const VERSION = '3.1.0';
+export const VERSION = '3.2.0';
 // Hier lassen sich Texte, Werte und Tipps ohne 3D-Kenntnisse ändern.
 // Sechs Aufträge. n = Schenkellänge, tol = erlaubte Abweichung, b = Teilebreite, s = Steg, t = Blechdicke, r = Innenradius, band = Bandbreite (alles in mm)
 // st = Werkstoff, tau = Scherfestigkeit in N/mm², sl = Schnittlinie in mm, gew = Werkzeuggewicht in kg, zuviel = so viel ist das Erststück nach dem Rüsten zu lang
@@ -61,7 +61,7 @@ export const ANSCHLAG = [
 
 export const ENTDECKEN = {
   kvp: { t: 'Tafel für Verbesserungen', x: 'Hier hängen Vorschläge aus dem Team. Ein Beispiel: „Haken direkt an der Presse aufhängen, spart Wege.“ Was würdest du vorschlagen? Merk es dir für die Auswertung.' },
-  hilfe: { t: 'Erste Hilfe und Feuerlöscher', x: 'Verbandkasten und Feuerlöscher müssen immer frei zugänglich sein. Auch kleine Schnitte trägst du ins Verbandbuch ein. Jeder Eintrag ist vertraulich. Der Betrieb hebt ihn fünf Jahre auf.' },
+  hilfe: { t: 'Erste Hilfe und Feuerlöscher', x: 'Verbandkasten und Feuerlöscher müssen immer frei zugänglich sein. Auch kleine Schnitte trägst du in den Meldeblock (Verbandbuch) ein. Jeder Eintrag ist vertraulich. Der Betrieb hebt ihn fünf Jahre auf.' },
   schrott: { t: 'Schrottcontainer', x: 'Hier hinein kommt nur Stahl, zum Beispiel das Stanzgitter. Sauber getrennter Schrott wird eingeschmolzen und neu verwendet.' },
   region: { t: 'Blech und Draht aus dem Sauerland', x: 'Rund um Menden, Hemer, Iserlohn und Altena gibt es viele Metallbetriebe. Sie stanzen, biegen oder ziehen Draht. In Altena steht das Deutsche Drahtmuseum.' },
   halle2: { t: 'Halle 2: Kunststoff', x: 'Hier entsteht der Spritzguss. Die Tür ist noch verschlossen.' }

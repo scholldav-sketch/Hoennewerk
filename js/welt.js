@@ -1,12 +1,13 @@
-import { ausstatten, kranflasche } from './ausstattung.js?v=2612272235';
+import { ausstatten, kranflasche, plantafel } from './ausstattung.js?v=2612272301';
+import { pausenBau } from './pausen.js?v=2612272301';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as klon } from 'three/addons/utils/SkeletonUtils.js';
-import * as X from './textur.js?v=2612272235';
-import { bauHof } from './hof.js?v=2612272235';
-import { fahrzeugBau } from './fahrzeuge.js?v=2612272235';
+import * as X from './textur.js?v=2612272301';
+import { bauHof } from './hof.js?v=2612272301';
+import { fahrzeugBau } from './fahrzeuge.js?v=2612272301';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 
 export async function bau(scene, stufe, melde) {
@@ -151,7 +152,6 @@ export async function bau(scene, stufe, melde) {
   for (const [x, z] of [[-17, 9.6], [-16.3, 9.9], [-17.2, 8.8]]) { h.c(m.blau, .29, .88, x, .45, z, 'y', .29, 28).c(m.blau, .305, .03, x, .3, z).c(m.blau, .305, .03, x, .6, z); wand(x - .3, x + .3, z - .3, z + .3); }
    wand(12.8, 13.6, -4, -2.5);
   // Planungstafel, Hauptschalter, Werkstattwagen, Anschlagmittel, Ölschrank, Werkzeugwagen
-  h.b(m.dunkel, .05, 1.9, .05, 6.15, .95, 6.3).b(m.dunkel, .05, 1.9, .05, 7.25, .95, 6.3).b(m.alu, 1.24, .92, .04, 6.7, 1.45, 6.3, .01).b(m.alu, 1.1, .03, .08, 6.7, .98, 6.25); wand(6, 7.4, 6.1, 6.5);
   h.b(m.dunkel, .08, 1.1, .08, .95, .55, -1.2).b(m.hell, .28, .38, .16, .95, 1.25, -1.2, .02).b(m.gelb, .17, .17, .02, .95, 1.27, -1.11).c(m.rot, .055, .05, .95, 1.27, -1.08, 'z').b(m.rot, .035, .13, .04, .95, 1.27, -1.05, .01); wand(.8, 1.1, -1.35, -1.05);
   h.b(m.rot, .9, .7, .5, -6.2, .55, .35, .03).b(m.dunkel, .94, .04, .54, -6.2, .92, .35, .01); for (let i = 0; i < 4; i++) h.b(m.alu, .7, .02, .02, -6.2, .33 + i * .15, .61); for (const x of [-6.55, -5.85]) for (const z of [.15, .55]) h.c(m.gummi, .085, .05, x, .085, z, 'z').b(m.dunkel, .06, .1, .07, x, .17, z); wand(-6.7, -5.7, .05, .65);
   h.b(m.petrol, 1.9, .08, .08, -8.6, 1.9, 10.2).b(m.petrol, .08, 1.95, .08, -9.5, .97, 10.2).b(m.petrol, .08, 1.95, .08, -7.7, .97, 10.2).b(m.petrol, 1.9, .06, .5, -8.6, .05, 10.2); { const b = new Bau(); b.b(m.gelb, .1, .9, .1, -9.1, 1.3, 10.15, .02).b(m.gelb, .1, .1, .1, -9.1, 1.8, 10.1).b(m.gelb, .42, .1, .1, -8.93, .88, 10.15, .02).b(m.gelb, .34, .1, .1, -8.97, 1.7, 10.15, .02); W.cGestell = b.fertig(scene); } h.b(m.orange, .09, 1.2, .02, -8.45, 1.25, 10.15).b(m.orange, .09, 1.2, .02, -8.35, 1.2, 10.13); for (let i = 0; i < 16; i++) h.b(i ? m.stahl : m.dunkel, i ? .05 : .03, i ? .075 : .2, .02, -7.95 + (i % 2) * .012, 1.8 - i * .07, 10.15, 0, 0, i % 2 ? PI / 2 : 0); wand(-9.6, -7.6, 9.9, 10.6);
@@ -183,7 +183,6 @@ export async function bau(scene, stufe, melde) {
   // Aushänge
   const kom = x => String(x).replace('.', ','), zei = W.zeichne = A => X.cv(900, 640, g => { g.fillStyle = '#fdfcf6'; g.fillRect(0, 0, 900, 640); g.strokeStyle = '#1b2422'; g.lineWidth = 5; g.strokeRect(18, 18, 864, 604); g.lineWidth = 9; g.beginPath(); g.moveTo(130, 120); g.lineTo(130, 400); g.arc(170, 400, 40, Math.PI, Math.PI / 2, true); g.lineTo(450, 440); g.moveTo(170, 120); g.lineTo(170, 392); g.arc(178, 392, 8, Math.PI, Math.PI / 2, true); g.lineTo(450, 400); g.moveTo(130, 120); g.lineTo(170, 120); g.moveTo(450, 400); g.lineTo(450, 440); g.stroke(); g.strokeRect(560, 120, 240, 320); g.beginPath(); g.arc(680, 220, 38, 0, 7); g.stroke(); g.lineWidth = 3; g.beginPath(); g.moveTo(80, 120); g.lineTo(80, 440); g.moveTo(560, 490); g.lineTo(800, 490); g.moveTo(130, 500); g.lineTo(450, 500); g.stroke(); g.fillStyle = '#1b2422'; g.font = '600 34px Barlow,Arial'; g.fillText(`${A.nenn} ± ${kom(A.tol)}`, 220, 540); g.fillText(A.breite, 662, 530); g.fillText('t = ' + kom(A.t), 200, 90); g.fillText(`${A.kurz}  Haltewinkel   ${A.werkstoff}`, 60, 598); g.save(); g.translate(68, 350); g.rotate(-Math.PI / 2); g.fillText(`${A.nenn} ± ${kom(A.tol)}`, 0, 0); g.restore(); });
   W.zeichTafel = tafel(X.cv(8, 8, () => { }), .62, .44, 5.17, 1.72, 6.47, PI);
-  W.tafelBild = tafel(X.schild([['Arbeitsplan', 80], ['Linie 3', 56]], { bg: '#fdfcf6', h: 380 }), 1.14, .82, 6.7, 1.47, 6.275, PI);
   tafel(X.schild([['Betriebsanweisung', 58], ['Presse Linie 3', 46]], { bg: '#1f5fa8', fg: '#fff', h: 360 }), .7, .5, -7.7, 1.15, -1.86);
   W.wkzTafel = tafel(X.schild([['Werkzeugkarte', 62], ['FV', 54]], { bg: '#fffdf2', h: 330, rand: '#1d6470' }), .42, .27, -4.22, .95, .75, PI / 2);
   tafel(X.schild([['Schmierplan', 70]], { bg: '#fffdf2', h: 300, rand: '#c22a1c' }), .3, .18, -5, 1.17, -1.44);
@@ -228,7 +227,7 @@ export async function bau(scene, stufe, melde) {
     const [hk, ch] = kranflasche(W, m, M, X); W.haken = hk; W.cHaken = ch; scene.add(hk); W.haken.position.set(-6, 5.2, 0);
     W.seil = [0, 1].map(() => { const s = new T.Mesh(new T.CylinderGeometry(.009, .009, 1, 8), m.stahl); scene.add(s); return s; }); }
   W.kranStell = (kx, kz, lx, ly, lz) => { W.bruecke.position.x = kx; W.katze.position.set(kx, 7.12, kz); W.haken.position.set(lx, ly, lz); W.seil.forEach((s, i) => { const o = (i ? 1 : -1) * .1, a = V(kx + o * .35, 7.45, kz + o * 1.1), b = V(lx + o * .35, ly + .76, lz + o * 1.1); s.position.copy(a).add(b).multiplyScalar(.5); s.scale.y = a.distanceTo(b); s.quaternion.setFromUnitVectors(V(0, 1, 0), a.sub(b).normalize()); }); };
-  W.kranStell(-6, 0, -6, 3.5, 0); W.hakenDa = an => { W.cHaken.visible = an; W.cGestell.visible = !an; }; W.hakenDa(false); ausstatten(scene, W, m, M, X);
+  W.kranStell(-6, 0, -6, 3.5, 0); W.hakenDa = an => { W.cHaken.visible = an; W.cGestell.visible = !an; }; W.hakenDa(false); ausstatten(scene, W, m, M, X); pausenBau(scene, W, m, M, X, stufe); plantafel(scene, W, m, M, X);
 
   // ---------- Öllache, Warnaufsteller ----------
   { const s = new T.Shape(); for (let i = 0; i <= 40; i++) { const a = i / 40 * PI * 2, r = .62 + .16 * Math.sin(a * 3 + 1) + .09 * Math.sin(a * 5); s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r * 1.2, Math.sin(a) * r); } W.lache = new T.Mesh(new T.ShapeGeometry(s), new T.MeshStandardMaterial({ color: '#15110a', roughness: .03, metalness: .4, transparent: true, opacity: .86, polygonOffset: true, polygonOffsetFactor: -4 })); W.lache.rotation.x = -PI / 2; W.lache.position.set(2.2, .009, 2.7); W.lache.visible = false; W.lache.receiveShadow = true; scene.add(W.lache); }
