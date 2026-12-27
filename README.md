@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 3.0.0**
+**Version 3.0.1**
 
 ## Spielen
 
@@ -35,6 +35,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **3.0.1** (27.12.2026): Schwebende Gegenstände in Halle und Hof haben jetzt Ständer, Halter oder Bodenkontakt, neuer Hubwagen
 - **3.0.0** (27.12.2026): Sechs wechselnde Aufträge, Vorlesen von Aufgaben, Tipps und Rückmeldungen, kürzere Sätze, Ergebnis-Code und Auswertung für Lehrkräfte
 - **2.3.0** (27.12.2026): Stapler, Hubwagen, Bulli, Autos und Lkw neu modelliert, Räder drehen und lenken
 - **2.2.0** (27.12.2026): Vier Spielfiguren zur Auswahl (Lena, Mia, Ben, Deniz), sie sitzen beim Fahren selbst auf dem Stapler
