@@ -2,7 +2,7 @@
 import * as T from 'three';
 import * as C from 'cannon-es';
 import { clone as klon } from 'three/addons/utils/SkeletonUtils.js';
-import { cv, tex, schild } from './textur.js?v=2612271547';
+import { cv, tex, schild } from './textur.js?v=2612271614';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), kl = (v, a, b) => Math.min(b, Math.max(a, v)), zz = l => l[Math.random() * l.length | 0], de = v => v.toFixed(1).replace('.', ',');
 const ZIELE = [['pyr', 'Kistenkracher', 'Wirf die Kartonpyramide um.'], ['fass', 'Alle Zehne', 'Kegle alle zehn Fässer um.'], ['dom', 'Kettenreaktion', 'Bring die ganze Dominoreihe zu Fall.'], ['tor', 'Tor des Monats', 'Schieß den Ball ins Tor.'], ['sprung', 'Abgehoben', 'Spring mit einem Fahrzeug mindestens 8 Meter weit.'], ['enten', 'Entenparade', 'Finde alle zehn Gummienten in Halle und Hof.'], ['hoch', 'Hochstapler', 'Heb einen Karton mit dem Stapler ganz nach oben.'], ['slalom', 'Slalom', 'Fahr im Zickzack durch alle sieben Pylonen, ohne eine umzuwerfen.'], ['roller', 'Rollerkönig', 'Roll mit dem Hubwagen durch Tor 1.'], ['tramp', 'Höhenflug', 'Spring auf dem Trampolin über 3 Meter hoch.'], ['hupe', 'Guten Morgen!', 'Hup Ayla, Marek und Jupp an.'], ['schrott', 'Volltreffer', 'Wirf etwas in den Schrottcontainer.']];
 const SPRUCH = { ayla: { weg: ['Hoppla! Das steht aber nicht im Schichtplan.', 'Ich spring ja schon!'], hup: ['Ja, ja, ich bin wach!', 'Das kommt ins Übergabebuch.'] }, marek: { weg: ['He, das ist mein Stapler!', 'Und wer fegt das wieder auf?'], hup: ['Hupen kannst du schon mal.', 'Den Schein machen wir trotzdem noch.'] }, jupp: { weg: ['Zu meiner Zeit sind wir noch gelaufen!', 'Junge, Junge, Junge.'], hup: ['Ich trag Gehörschutz, ich hör nix!', 'Hömma, ich steh hier!'] } };

@@ -3,8 +3,8 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as klon } from 'three/addons/utils/SkeletonUtils.js';
-import * as X from './textur.js?v=2612271547';
-import { bauHof } from './hof.js?v=2612271547';
+import * as X from './textur.js?v=2612271614';
+import { bauHof } from './hof.js?v=2612271614';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 
 export async function bau(scene, stufe, melde) {

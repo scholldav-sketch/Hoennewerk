@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 2.1.0**
+**Version 2.1.1**
 
 ## Spielen
 
@@ -28,6 +28,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **2.1.1** (27.12.2026): Jupp klingt natürlicher, ohne Toneffekt
 - **2.1.0** (27.12.2026): Neue, fest eingebaute Stimmen für Ayla, Marek und Jupp (`assets/ton`, mit KI erzeugt)
 - **2.0.0** (27.12.2026): Neuer Werkhof mit Landschaft, Arcade-Modus, Stimmen für Ayla, Marek und Jupp, genormte Sicherheitszeichen (ISO 7010)
 - **1.8.2** (27.12.2026): Marek sitzt selbst auf dem Stapler, der Azubi trägt einen blauen Helm
