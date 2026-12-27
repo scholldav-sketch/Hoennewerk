@@ -75,3 +75,10 @@ cannon-es 0.20.0 (Physik im Arcade-Modus)
 ----------------------------------------
 Sicherheitszeichen nach ISO 7010: @iso-safety-signs/assets 2.0.0, Karl Norling, MIT-Lizenz
 https://github.com/karlnorling/iso-safety-signs
+
+----------------------------------------
+Stimmen (assets/ton): mit KI erzeugt, keine Aufnahmen der gezeigten Personen
+Ayla und Jupp: Supertonic 3, Supertone Inc., Modell unter OpenRAIL-M, Beispielcode MIT
+https://github.com/supertone-inc/supertonic
+Marek: Piper mit der Stimme "Thorsten" von Thorsten Müller, CC0
+https://github.com/thorstenMueller/Thorsten-Voice

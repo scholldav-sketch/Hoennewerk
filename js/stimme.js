@@ -1,15 +1,20 @@
-// Stimmen der Kollegen: Sprachausgabe des Browsers. Stimmen auf dem Gerät haben Vorrang; nur ohne lokale Stimme liest eine Online-Stimme des Browsers den Spieltext.
-const G = globalThis.speechSynthesis, MANN = /markus|martin|yannick|viktor|hans|stefan|conrad|killian|florian|christoph|ralf|bernd|kasper|klaus|reed|eddy|rocko|male(?!.*female)/i, FRAU = /anna|petra|helena|katja|hedda|amala|seraphina|marlene|vicki|louisa|gisela|sandy|shelley|google deutsch|female/i;
-const PROFIL = { ayla: { f: 1, pitch: 1.08, rate: 1.02 }, marek: { f: 0, pitch: .95, rate: 1.04, n: 0 }, jupp: { f: 0, pitch: .72, rate: .94, n: 1 } };
-let stimmen = [], frei = false, lauf = 0; export const spricht = { wer: '', seit: 0 };
-const laden = () => { try { stimmen = G.getVoices().filter(v => /^de/i.test(v.lang)).sort((a, b) => (b.localService - a.localService) || (/premium|enhanced|natural|erweitert/i.test(b.name) - /premium|enhanced|natural|erweitert/i.test(a.name))); } catch { } };
-if (G) { laden(); G.addEventListener?.('voiceschanged', laden); }
-export const geht = () => !!G;
-export const hatDeutsch = () => { if (!stimmen.length) laden(); return stimmen.length > 0; };
-export function sauber(t) { return t.replace(/<[^>]*>/g, ' ').replace(/[„“"»«]/g, '').replace(/±/g, ' plus minus ').replace(/×/g, ' mal ').replace(/\bFV-(\d\d)(\d\d)\b/g, 'F V $1 $2').replace(/\bHW-(\d+)/g, 'H W $1').replace(/N\/mm²/g, 'Newton pro Quadratmillimeter').replace(/\bmm\b/g, 'Millimeter').replace(/\bcm\b/g, 'Zentimeter').replace(/\bkg\b/g, 'Kilogramm').replace(/\bkN\b/g, 'Kilonewton').replace(/−/g, ' minus ').replace(/\s+/g, ' ').trim(); }
-export function wecken() { if (!G || frei) return; frei = true; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; G.speak(u); } catch { } }
-export function still() { lauf++; spricht.wer = ''; try { G?.cancel(); } catch { } }
-export function sage(wer, text) { if (!G || !PROFIL[wer]) return false; still(); if (!stimmen.length) laden(); if (!stimmen.length) return false; const p = PROFIL[wer], nr = lauf, lok = stimmen.filter(v => v.localService), stimm = lok.length ? lok : stimmen, m = stimm.filter(v => MANN.test(v.name) && !/female/i.test(v.name)), f = stimm.filter(v => FRAU.test(v.name)), v = p.f ? f[0] || stimm[0] : m[p.n % (m.length || 1)] || stimm[0], echt = p.f ? !!f.length : !!m.length;
-  // In Sätzen sprechen: lange Texte brechen sonst auf manchen Geräten ab
-  const s = sauber(text).match(/[^.!?:]+[.!?:]*\s*/g) || []; const teile = []; for (const x of s) teile.length && (teile[teile.length - 1] + x).length < 160 ? teile[teile.length - 1] += x : teile.push(x);
-  teile.forEach((x, i) => { const u = new SpeechSynthesisUtterance(x); u.voice = v; u.lang = v.lang; u.pitch = echt ? p.pitch : p.f ? 1.1 : p.pitch * .72; u.rate = p.rate; u.onstart = () => { if (nr === lauf) { spricht.wer = wer; spricht.seit = performance.now(); } }; u.onend = u.onerror = () => { if (nr === lauf && i === teile.length - 1) spricht.wer = ''; }; G.speak(u); }); return true; }
+// Stimmen der Kollegen: vorab mit KI erzeugte Tondateien (assets/ton). Beim Spielen wird kein Sprachdienst benutzt.
+// Fehlt ein Satz (zum Beispiel wegen wechselnder Zahlen), bleibt er Text.
+import { TON } from './ton.js?v=2612271547';
+export const spricht = { wer: '', pegel: 0 };
+export function sauber(t) { return t.replace(/<[^>]*>/g, ' ').replace(/[„“"»«]/g, '').replace(/\s+/g, ' ').trim(); }
+export const saetze = t => sauber(t).match(/.+?[.!?]+(?=\s|$)|.+$/g)?.reduce((l, x) => { x = x.trim(); l.length && l[l.length - 1].length < 16 ? l[l.length - 1] += ' ' + x : l.push(x); return l; }, []) || []; // kurze Ausrufe hängen am nächsten Satz, das klingt natürlicher
+// Schlüssel: kurze Prüfsumme aus Person und Satz
+export function schluessel(wer, satz) { let h = 2166136261; const s = wer + '|' + satz; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return wer[0] + h.toString(36); }
+const hat = new Set(TON.split(' '));
+export function dateien(wer, text) { const o = []; for (const s of saetze(text)) { const k = schluessel(wer, s); if (hat.has(k)) { o.push(k); continue; } let gut = 0; for (const x of s.split(/(?<=:)\s/)) { const q = schluessel(wer, x); if (hat.has(q)) { o.push(q); gut++; } } if (!gut) (globalThis.__stumm ||= new Set()).add(wer + '|' + s); } return o; }
+export const vertont = (wer, text) => dateien(wer, text).length > 0;
+// Auf der Webseite liegt jeder Satz als eigene Datei, in der Vorschau alle zusammen in einem Paket
+let paket = null; const ok = r => { if (!r.ok) throw new Error(r.status); return r; }, lade = k => globalThis.FS_PAKET ? fetch(`assets/ton/${k}.mp3`).then(ok).then(r => r.arrayBuffer()) : (paket ||= fetch('assets/ton.json').then(ok).then(r => r.json())).then(j => Uint8Array.from(atob(j[k]), c => c.charCodeAt(0)).buffer);
+const puffer = new Map(), hole = (ac, k) => { if (!puffer.has(k)) { if (puffer.size > 60) puffer.delete(puffer.keys().next().value); const p = lade(k).then(b => new Promise((gut, nein) => ac.decodeAudioData(b, gut, nein))); p.catch(() => puffer.delete(k)); puffer.set(k, p); } return puffer.get(k); };
+let lauf = 0, quelle = null, messer = null, feld = null;
+export function still() { lauf++; spricht.wer = ''; spricht.pegel = 0; try { quelle?.stop(); } catch { } quelle = null; }
+export async function sage(ac, wer, text) { still(); if (!ac) return; const nr = lauf, L = dateien(wer, text); if (!L.length) return; try { if (ac.state === 'suspended') ac.resume().catch(() => { }); if (messer?.context !== ac) { messer = ac.createAnalyser(); messer.fftSize = 512; feld = new Uint8Array(512); const g = ac.createGain(); g.gain.value = 1.25; messer.connect(g).connect(ac.destination); }
+    const P = L.map(k => hole(ac, k)); P.forEach(p => p.catch(() => { })); for (const p of P) { let b; try { b = await p; } catch { continue; } if (nr !== lauf) return; await new Promise(fertig => { const q = quelle = ac.createBufferSource(); q.buffer = b; q.connect(messer); q.onended = fertig; q.start(ac.currentTime + .05); spricht.wer = wer; }); if (nr !== lauf) return; } } catch { } if (nr === lauf) { spricht.wer = ''; spricht.pegel = 0; } }
+// Lautstärke für die Mundbewegung, 0 bis 1
+export function pegel() { if (!spricht.wer || !messer) return 0; messer.getByteTimeDomainData(feld); let s = 0; for (const v of feld) s += (v - 128) ** 2; return spricht.pegel = Math.min(1, Math.sqrt(s / feld.length) / 24); }

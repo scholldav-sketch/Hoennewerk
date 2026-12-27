@@ -1,5 +1,5 @@
 // Fachinhalte der Schicht, Zielgruppe: 1. Ausbildungsjahr.
-export const VERSION = '2.0.0';
+export const VERSION = '2.1.0';
 // Hier lassen sich Texte, Werte und Tipps ohne 3D-Kenntnisse ändern.
 export const AUFTRAG = { nr: 'FA 26-1184', teil: 'Haltewinkel HW-40', menge: 1200, werkstoff: 'DC01 (Kaltband)', band: '2,0 × 85 mm', ug: 39.7, og: 40.3 };
 
