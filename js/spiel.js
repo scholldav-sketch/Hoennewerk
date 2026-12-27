@@ -1,14 +1,14 @@
 import * as T from 'three';
-import { sage as ansage, still, spricht, pegel, vertont } from './stimme.js?v=2612271653';
+import { sage as ansage, still, spricht, pegel, vertont } from './stimme.js?v=2612271712';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { bau } from './welt.js?v=2612271653';
-import { AUFTRAG as A, STUFEN, PSA, COILS, INFOS, LEITFRAGEN, ABLAUF, RUECKFRAGEN, RECHNEN, ANSCHLAG, ENTDECKEN, WISSEN, GRUND, FRAGEN, RUECKBLICK, FERTIGUNG, ENTSCHEID, FOLGE, SICHT, HASPEL, MANGEL, EINSETZEN, VERSION } from './inhalte.js?v=2612271653';
-import { GLOSSAR, markiere } from './glossar.js?v=2612271653';
-import { kodiere, dekodiere, teamCode, sauber, streu, NAMEN } from './team.js?v=2612271653';
+import { bau } from './welt.js?v=2612271712';
+import { AUFTRAG as A, STUFEN, PSA, COILS, INFOS, LEITFRAGEN, ABLAUF, RUECKFRAGEN, RECHNEN, ANSCHLAG, ENTDECKEN, WISSEN, GRUND, FRAGEN, RUECKBLICK, FERTIGUNG, ENTSCHEID, FOLGE, SICHT, HASPEL, MANGEL, EINSETZEN, VERSION } from './inhalte.js?v=2612271712';
+import { GLOSSAR, markiere } from './glossar.js?v=2612271712';
+import { kodiere, dekodiere, teamCode, sauber, streu, NAMEN } from './team.js?v=2612271712';
 
 const $ = i => document.getElementById(i), grob = matchMedia('(pointer:coarse)').matches, V = (x, y, z) => new T.Vector3(x, y, z), kl = T.MathUtils.clamp;
 const de = (n, s = 1) => n.toLocaleString('de-DE', { minimumFractionDigits: s, maximumFractionDigits: s });
@@ -470,7 +470,7 @@ const FIGUREN = [['lena', 'Lena'], ['mia', 'Mia'], ['ben', 'Ben'], ['deniz', 'De
 function figurWahl(o) { o.innerHTML = ''; o.className = 'figs'; o.setAttribute('role', 'group'); o.setAttribute('aria-label', 'Deine Figur'); for (const [id, n] of FIGUREN) { const b = el(o, 'button', E.figur === id ? 'an' : ''); b.type = 'button'; b.setAttribute('aria-pressed', E.figur === id); b.innerHTML = `<img src="assets/figuren/${id}.jpg" alt="" width="108" height="135"><span>${n}</span>`; b.onclick = () => { E.figur = id; merk('fs-einst', E); W.figur(id); figurWahl(o); if (o.id !== 'fig') figurWahl($('fig')); }; } }
 // ---------- Arcade ----------
 let arc = null;
-async function arcade() { if (arc || modus !== 'start') return; tonAn(); $('arcB').disabled = true; try { const { starteArcade } = await import('./arcade.js?v=2612271653'); $('start').hidden = true; $('hud').hidden = false; document.body.classList.add('ar'); modus = zuvor = 'arcade'; kam.rotation.order = 'YXZ'; if (tief) tief.frequency.value = 9000; for (const k in W.leute) { const l = W.leute[k]; l.weg = null; l.schau = null; }
+async function arcade() { if (arc || modus !== 'start') return; tonAn(); $('arcB').disabled = true; try { const { starteArcade } = await import('./arcade.js?v=2612271712'); $('start').hidden = true; $('hud').hidden = false; document.body.classList.add('ar'); modus = zuvor = 'arcade'; kam.rotation.order = 'YXZ'; if (tief) tief.frequency.value = 9000; for (const k in W.leute) { const l = W.leute[k]; l.weg = null; l.schau = null; }
   arc = starteArcade({ W, sz, kam, tast, $, el, piep, meld, gut: gutT, karte, knopf, zu, tonAn, kollid, E, grob, get offen() { return offen; }, get ac() { return ac; }, get raus() { return raus; }, get joy() { return joy; }, get zieht() { return !!dreh || document.pointerLockElement === c; }, get gier() { return gier; }, set gier(v) { gier = v; }, get nick() { return nick; }, set nick(v) { nick = v; }, ende: () => { arc = null; still(); document.body.classList.remove('ar'); $('hud').hidden = true; $('start').hidden = false; modus = zuvor = 'start'; joy = dreh = null; document.exitPointerLock?.(); } }); c.focus({ preventScroll: true }); } catch (e) { console.error(e); document.body.classList.remove('ar'); $('hud').hidden = true; $('start').hidden = false; modus = zuvor = 'start'; arc = null; } $('arcB').disabled = false; }
 $('arcB').onclick = arcade; if (new URLSearchParams(location.search).get('arcade') === '0') $('arcB').hidden = true;
 let alt = 0, bild = 0, fz = 0, fn = 0;
@@ -488,6 +488,6 @@ function zeichne() { if (E.stufe < 2 && (bild++ % (E.stufe ? 2 : 4)) === 0) ren.
   lade('Bereit', 1); $('ladeB').hidden = true; $('sB').hidden = false; figurWahl($('fig')); W.figur(E.figur); const st = lies('fs-stand4'); if (st && (st.st > 0 || st.info?.length)) { $('weiter').hidden = false; $('weiter').onclick = () => { tonAn(); beginn(Object.assign(neuS(), st)); }; } $('neu').onclick = () => { tonAn(); beginn(neuS(), 1); }; $('zwei').onclick = () => { tonAn(); beginn(neuS(), 2); };
   $('ver').textContent = 'Version ' + VERSION; { const w = liesS('fs-weiter'); merkS('fs-weiter', null); if (w && !$('weiter').hidden) { beginn(Object.assign(neuS(), st)); kam.position.set(w[0], 1.68, w[1]); gier = w[2]; nick = 0; addEventListener('pointerdown', tonAn, { once: true }); setTimeout(() => meld('Aktualisiert auf Version ' + VERSION + '. Du spielst an derselben Stelle weiter.', 'g'), 300); } } addEventListener('resize', groesse); requestAnimationFrame(rahmen);
   const hot = window.claude?.hot; if (hot?.snapshot) { hot.snapshot(() => ({ S, an: modus !== 'start' && !arc })); hot.ready?.(d => { if (d?.an && d.S?.v === 4) beginn(Object.assign(neuS(), d.S)); }); }
-  window.__spiel = { get arc() { return arc; }, HORT, lupP, lupTipp, get lup() { return lup; }, ren2: ren, get S() { return S; }, set S(v) { S = v; }, W, Z, K, kam, sz, O, aktionen, aktA, stand, speich, rechne, get offen() { return offen; }, get fahrt() { return fahrt; }, E, beginn, neuS, schrittW, zeichne, grafik, setz: (x, y, z, g, n) => { kam.position.set(x, y, z); kam.rotation.set(n || 0, g, 0); gier = g; nick = n || 0; }, modus: m => m ? modus = zuvor = m : modus };
+  window.__spiel = { einwStart, get arc() { return arc; }, HORT, lupP, lupTipp, get lup() { return lup; }, ren2: ren, get S() { return S; }, set S(v) { S = v; }, W, Z, K, kam, sz, O, aktionen, aktA, stand, speich, rechne, get offen() { return offen; }, get fahrt() { return fahrt; }, E, beginn, neuS, schrittW, zeichne, grafik, setz: (x, y, z, g, n) => { kam.position.set(x, y, z); kam.rotation.set(n || 0, g, 0); gier = g; nick = n || 0; }, modus: m => m ? modus = zuvor = m : modus };
 } catch (e) { console.error(e); $('lT').textContent = 'Die 3D-Ansicht konnte nicht starten. Aktiviere im Browser die Grafikbeschleunigung oder öffne das Spiel in einem anderen Browser.'; } })();
 
