@@ -1,9 +1,9 @@
 // Werkhof, Nachbarschaft und Landschaft. Hof: x 18.3..60, z -22..22
-import { verwaltung, hydrant } from './aussen.js?v=2612272301';
+import { verwaltung, hydrant } from './aussen.js?v=2612272334';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as X from './textur.js?v=2612272301';
+import * as X from './textur.js?v=2612272334';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), R = (a, b) => a + X.rnd() * (b - a), glatt = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 export function bauHof(scene, W, m, M, tafel, stufe) {
   const t = X.tex, wand = (x0, x1, z0, z1) => W.hit.push([x0, x1, z0, z1]), Bau = W.Bau;
@@ -32,7 +32,7 @@ export function bauHof(scene, W, m, M, tafel, stufe) {
   // Halle 2 im Norden, schließt den Hof
   h.b(m.wand, 26, 7, .3, 5, 3.5, -12).b(m.wand, .3, 7, 14, 18.1, 3.5, -18.2).b(m.sockel, .1, .55, 14, 18.3, .28, -18.2).b(m.petrol, .1, .8, 14, 18.3, 6.6, -18.2).b(m.dach, 27, .15, 14.4, 5, 7.02, -18.4).b(mAnthr, .08, 4, 4.2, 18.27, 2, -18); for (let i = 0; i < 7; i++) h.b(m.alu, .03, .5, 4, 18.32, .35 + i * .56, -18, .01); tafel(X.schild([['Halle 2', 130]], { bg: '#f0b800', w: 512, h: 190 }), 1.7, .63, 18.27, 4.5, -18, PI / 2);
   // Bürogebäude: Fassade steht auf der Hofgrenze
-  { const x0 = 35, x1 = 57, z = -22; h.b(mPutz, x1 - x0, 6.9, 9, 46, 3.45, z - 4.5).b(m.petrol, x1 - x0 + .1, .7, 9.1, 46, 7.1, z - 4.5).b(mAnthr, x1 - x0 + .5, .1, 9.5, 46, 7.5, z - 4.5).b(m.sockel, x1 - x0 + .06, .5, 9.05, 46, .25, z - 4.5); verwaltung(scene, W, m, M, X, z); h.b(m.petrol, 3.4, .16, 1.7, 46, 2.85, z + .85, .02); for (const q of [-1.55, 1.55]) h.c(m.alu, .04, 2.8, 46 + q, 1.4, z + 1.55); tafel(X.schild([['Verwaltung und Empfang', 96]], { bg: '#1d6470', fg: '#fff', w: 1200, h: 130 }), 3.2, .35, 46, 3.35, z + .02); tafel(X.cv(256, 256, g => X.logo(g, 256)), 1.3, 1.3, 46, 5, z + .13, 0, { alpha: 1 }); }
+  { const x0 = 35, x1 = 57, z = -22; h.b(mPutz, x1 - x0, 6.9, 4.4, 46, 3.45, z - 6.8).b(m.petrol, x1 - x0 + .1, .7, 9.1, 46, 7.1, z - 4.5).b(mAnthr, x1 - x0 + .5, .1, 9.5, 46, 7.5, z - 4.5).b(m.sockel, x1 - x0 + .06, .5, 4.4, 46, .25, z - 6.83); verwaltung(scene, W, m, M, X, z, mPutz); h.b(m.petrol, 3.4, .16, 1.7, 46, 2.85, z + .85, .02); for (const q of [-1.55, 1.55]) h.c(m.alu, .04, 2.8, 46 + q, 1.4, z + 1.55); tafel(X.schild([['Verwaltung und Empfang', 96]], { bg: '#1d6470', fg: '#fff', w: 1200, h: 130 }), 3.2, .35, 46, 3.35, z + .02); tafel(X.cv(256, 256, g => X.logo(g, 256)), 1.3, 1.3, 46, 5, z + .13, 0, { alpha: 1 }); }
   // Sitzplatz: Dach über der Bank, Aschenbecher, Pflanzkübel
   for (const [x, z] of [[27.5, 2.6], [31.2, 2.6], [27.5, 4.4], [31.2, 4.4]]) h.b(mAnthr, .08, 2.5, .08, x, 1.25, z); h.b(m.petrol, 4.3, .1, 2.4, 29.35, 2.55, 3.5, .02).c(m.stahl, .13, .85, 31, .43, 3.2); for (const x of [32.6, 25]) { h.b(mBord, .7, .55, .7, x, .33, 3.9, .04); wand(x - .35, x + .35, 3.55, 4.25); }
   for (const x of [32.6, 25]) for (let i = 0; i < 5; i++) { const k = new T.IcosahedronGeometry(.27, 2); h.g(mHecke, k, x + R(-.2, .2), .78 + R(-.06, .16), 3.9 + R(-.2, .2)); }

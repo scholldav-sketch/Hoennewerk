@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 3.2.0**
+**Version 3.3.0**
 
 ## Spielen
 
@@ -35,6 +35,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **3.3.0** (27.12.2026): Verwaltungsgebäude mit eingerichteten Räumen hinter durchsichtigen Fenstern und Türen, Toiletten weiter rechts
 - **3.2.0** (27.12.2026): Pausenecke mit Snack- und Getränkeautomat, begehbare Toiletten, neue Fenster und Eingang am Verwaltungsgebäude, neuer Hydrant, Magnetwand mit Arbeitsplan, Meldeblock (Verbandbuch)
 - **3.1.0** (27.12.2026): Feuerlöscher, Verbandkasten und Verbandbuch, neue Ölstation mit Behältern für Lappen, Kranhaken hängt bereit, Schilder mit Pfosten
 - **3.0.1** (27.12.2026): Schwebende Gegenstände in Halle und Hof haben jetzt Ständer, Halter oder Bodenkontakt, neuer Hubwagen

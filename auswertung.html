@@ -27,8 +27,8 @@ button{font:600 16px/1.2 Barlow,Arial;min-height:46px;padding:9px 16px;border:0;
 <p class="hin">Lernende finden den Code in ihrer Mappe unter „Code“ und am Ende der Schicht. Davor darf ein Kürzel stehen, zum Beispiel „P3: Code“. Bitte keine Namen verwenden. Die Codes bleiben in diesem Browser und werden nirgendwohin gesendet.</p></section>
 <div id="feh"></div><p id="bh" class="feh" hidden style="border-color:var(--ora);background:#fff6e0">Das sind erfundene Beispieldaten.</p><div id="aus"></div></main><div id="tip" hidden></div>
 <script type="module">
-import { dekodiere, kodiere, THEMEN } from './js/team.js?v=2612272301';
-import { WERKE, STUFEN } from './js/inhalte.js?v=2612272301';
+import { dekodiere, kodiere, THEMEN } from './js/team.js?v=2612272334';
+import { WERKE, STUFEN } from './js/inhalte.js?v=2612272334';
 const $ = i => document.getElementById(i), KRIT = ['Informieren und Planen', 'Sicher arbeiten', 'Genau messen und prüfen', 'Probleme lösen'];
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), mittel = L => L.reduce((a, b) => a + b, 0) / (L.length || 1), median = L => { const s = [...L].sort((a, b) => a - b), m = s.length >> 1; return s.length ? s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2 : 0; };
 const stufe = s => s > 5 ? 'fertig' : `${s + 1}. ${STUFEN[s][0]}`;
