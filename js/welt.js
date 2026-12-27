@@ -3,9 +3,9 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as klon } from 'three/addons/utils/SkeletonUtils.js';
-import * as X from './textur.js?v=2612271712';
-import { bauHof } from './hof.js?v=2612271712';
-import { fahrzeugBau } from './fahrzeuge.js?v=2612271712';
+import * as X from './textur.js?v=2612271852';
+import { bauHof } from './hof.js?v=2612271852';
+import { fahrzeugBau } from './fahrzeuge.js?v=2612271852';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 
 export async function bau(scene, stufe, melde) {
@@ -179,16 +179,16 @@ export async function bau(scene, stufe, melde) {
   { const u = X.cv(256, 256, g => { g.fillStyle = '#fff'; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.fill(); g.strokeStyle = '#222'; g.lineWidth = 8; g.stroke(); for (let i = 0; i < 12; i++) { g.save(); g.translate(128, 128); g.rotate(i * PI / 6); g.fillStyle = '#222'; g.fillRect(-4, -112, 8, 22); g.restore(); } g.lineCap = 'round'; g.lineWidth = 11; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 - 6, 190); g.moveTo(128, 128); g.lineTo(128 + 4, 40); g.stroke(); }); tafel(u, .8, .8, 6.6, 4, -10.97, 0, { alpha: 1 }); }
 
   // Aushänge
-  const zei = X.cv(900, 640, g => { g.fillStyle = '#fdfcf6'; g.fillRect(0, 0, 900, 640); g.strokeStyle = '#1b2422'; g.lineWidth = 5; g.strokeRect(18, 18, 864, 604); g.lineWidth = 9; g.beginPath(); g.moveTo(130, 120); g.lineTo(130, 400); g.arc(170, 400, 40, Math.PI, Math.PI / 2, true); g.lineTo(450, 440); g.moveTo(170, 120); g.lineTo(170, 392); g.arc(178, 392, 8, Math.PI, Math.PI / 2, true); g.lineTo(450, 400); g.moveTo(130, 120); g.lineTo(170, 120); g.moveTo(450, 400); g.lineTo(450, 440); g.stroke(); g.strokeRect(560, 120, 240, 320); g.beginPath(); g.arc(680, 220, 38, 0, 7); g.stroke(); g.lineWidth = 3; g.beginPath(); g.moveTo(80, 120); g.lineTo(80, 440); g.moveTo(560, 490); g.lineTo(800, 490); g.moveTo(130, 500); g.lineTo(450, 500); g.stroke(); g.fillStyle = '#1b2422'; g.font = '600 34px Barlow,Arial'; g.fillText('40 ± 0,3', 220, 540); g.fillText('30', 662, 530); g.fillText('t = 2', 200, 90); g.fillText('HW-40  Haltewinkel   DC01', 60, 598); g.save(); g.translate(68, 350); g.rotate(-Math.PI / 2); g.fillText('40 ± 0,3', 0, 0); g.restore(); });
-  tafel(zei, .62, .44, 5.17, 1.72, 6.47, PI); W.zeichnung = zei.toDataURL('image/jpeg', .8);
+  const kom = x => String(x).replace('.', ','), zei = W.zeichne = A => X.cv(900, 640, g => { g.fillStyle = '#fdfcf6'; g.fillRect(0, 0, 900, 640); g.strokeStyle = '#1b2422'; g.lineWidth = 5; g.strokeRect(18, 18, 864, 604); g.lineWidth = 9; g.beginPath(); g.moveTo(130, 120); g.lineTo(130, 400); g.arc(170, 400, 40, Math.PI, Math.PI / 2, true); g.lineTo(450, 440); g.moveTo(170, 120); g.lineTo(170, 392); g.arc(178, 392, 8, Math.PI, Math.PI / 2, true); g.lineTo(450, 400); g.moveTo(130, 120); g.lineTo(170, 120); g.moveTo(450, 400); g.lineTo(450, 440); g.stroke(); g.strokeRect(560, 120, 240, 320); g.beginPath(); g.arc(680, 220, 38, 0, 7); g.stroke(); g.lineWidth = 3; g.beginPath(); g.moveTo(80, 120); g.lineTo(80, 440); g.moveTo(560, 490); g.lineTo(800, 490); g.moveTo(130, 500); g.lineTo(450, 500); g.stroke(); g.fillStyle = '#1b2422'; g.font = '600 34px Barlow,Arial'; g.fillText(`${A.nenn} ± ${kom(A.tol)}`, 220, 540); g.fillText(A.breite, 662, 530); g.fillText('t = ' + kom(A.t), 200, 90); g.fillText(`${A.kurz}  Haltewinkel   ${A.werkstoff}`, 60, 598); g.save(); g.translate(68, 350); g.rotate(-Math.PI / 2); g.fillText(`${A.nenn} ± ${kom(A.tol)}`, 0, 0); g.restore(); });
+  W.zeichTafel = tafel(X.cv(8, 8, () => { }), .62, .44, 5.17, 1.72, 6.47, PI);
   W.tafelBild = tafel(X.schild([['Arbeitsplan', 80], ['Linie 3', 56]], { bg: '#fdfcf6', h: 380 }), 1.14, .82, 6.7, 1.47, 6.275, PI);
   tafel(X.schild([['Betriebsanweisung', 58], ['Presse Linie 3', 46]], { bg: '#1f5fa8', fg: '#fff', h: 360 }), .7, .5, -7.7, 1.15, -1.86);
-  tafel(X.schild([['Werkzeugkarte', 62], ['FV-1184', 54]], { bg: '#fffdf2', h: 330, rand: '#1d6470' }), .42, .27, -4.22, .95, .75, PI / 2);
+  W.wkzTafel = tafel(X.schild([['Werkzeugkarte', 62], ['FV', 54]], { bg: '#fffdf2', h: 330, rand: '#1d6470' }), .42, .27, -4.22, .95, .75, PI / 2);
   tafel(X.schild([['Schmierplan', 70]], { bg: '#fffdf2', h: 300, rand: '#c22a1c' }), .3, .18, -5, 1.17, -1.44);
   tafel(X.schild([['Öle', 120]], { bg: '#fffdf2', h: 220 }), .5, .21, 1.3, 1.45, 6.24, PI); tafel(X.schild([['Anschlagmittel', 66]], { bg: '#1f5fa8', fg: '#fff', h: 130 }), 1.3, .32, -8.6, 2.25, 10.1, PI);
   tafel(X.schild([['Hauptschalter', 62]], { bg: '#fff', h: 120 }), .34, .08, .95, 1.5, -1.11);
   tafel(X.schild([['Verbesserungen', 58], ['Was fällt dir auf?', 44]], { bg: '#f0b800', h: 360 }), 1.3, .91, 12.6, 1.7, -10.97); tafel(X.schild([['+', 230]], { bg: '#1f8f4e', fg: '#fff', w: 256 }), .34, .34, 17.66, 1.9, 2.2, -PI / 2);
-  tafel(X.schild([['Blech und Draht', 66], ['aus dem Sauerland', 56]], { bg: '#1d6470', fg: '#fff', h: 316 }), 1.62, 1, 26.2, 1.55, 3.37, PI); tafel(X.schild([['Stahlschrott DC01', 58]], { bg: '#fff', h: 130 }), 1.4, .36, 23.5, 1.2, -9.42);
+  tafel(X.schild([['Blech und Draht', 66], ['aus dem Sauerland', 56]], { bg: '#1d6470', fg: '#fff', h: 316 }), 1.62, 1, 26.2, 1.55, 3.37, PI); tafel(X.schild([['Nur Stahlschrott', 58]], { bg: '#fff', h: 130 }), 1.4, .36, 23.5, 1.2, -9.42);
   // Werkzeug auf dem Rollwagen, Kleinteile
   { const [u, o] = wkz(), g = new T.Group(); u.fertig(g); o.fertig(g).position.y = .5; g.position.set(-3.45, .66, .75); scene.add(g); W.wkzWagen = g; }
   { const d = {}, mk = (n, f, x, z, y = .95) => { const b = new Bau(); f(b); const g = b.fertig(scene); g.position.set(x, y, z); d[n] = g; }; mk('besen', b => b.b(m.holz, .3, .05, .05, 0, .02, 0, .01).b(m.gummi, .28, .05, .04, 0, -.0, .03), -6.45, .3); mk('schluessel', b => b.c(m.chrom, .014, .42, 0, .02, 0, 'x').c(m.gummi, .02, .13, .17, .02, 0, 'x').c(m.chrom, .03, .05, -.21, .03, 0), -6.05, .22); mk('haken', b => b.c(m.gelb, .012, .5, 0, .02, 0, 'x').b(m.stahl, .015, .015, .07, -.25, .02, .03), -6.1, .48); W.dinge = d; }
@@ -203,7 +203,9 @@ export async function bau(scene, stufe, melde) {
   const mach = (x, y, z, r = .55) => { const g = new T.Group(), k = new T.Mesh(coilG(r, .17), coilM); k.castShadow = k.receiveShadow = true; g.add(k); const bl = new T.Mesh(new T.BoxGeometry(.04, .012, .18), m.dunkel); for (let i = 0; i < 3; i++) { const b = bl.clone(), a = i * 2.09 + .5; b.position.set(Math.cos(a) * r, Math.sin(a) * r, 0); b.rotation.z = a + PI / 2; g.add(b); } g.position.set(x, y, z); scene.add(g); return g; };
   W.coils = [-15.5, -13.3, -11.1].map((x, i) => { const g = mach(x, .86, 6.6); return g; });
   W.coilHome = W.coils.map(c => c.position.clone());
-  W.kaertchen = (daten) => daten.forEach((d, i) => { const c = X.schild(d.z.map((q, k) => [q, k < 2 ? 78 : 50]), { bg: '#fffdf2', w: 512, h: 420, rand: '#1d6470' }); const me = new T.Mesh(new T.PlaneGeometry(.42, .345), M({ map: t(c), roughness: .8 })); me.position.set(0, -.36, -.1); me.rotation.y = PI; W.coils[i].add(me); });
+  // Alles, was vom Auftrag abhängt: Anhänger, Lagerplätze, Zeichnung, Werkzeugkarte
+  const platz0 = W.coils.map(c => c.position.clone()), karten = W.coils.map(c => { const me = new T.Mesh(new T.PlaneGeometry(.42, .345), M({ roughness: .8 })); me.position.set(0, -.36, -.1); me.rotation.y = PI; c.add(me); return me; }), neuBild = (me, c) => { me.material.map?.dispose(); me.material.map = t(c); me.material.needsUpdate = true; };
+  W.auftragBild = (A, daten) => { if (W.auftragBild.nr === A.nr) return; W.auftragBild.nr = A.nr; daten.forEach((d, i) => neuBild(karten[i], X.schild(d.z.map((q, k) => [q, k < 2 ? 78 : 50]), { bg: '#fffdf2', w: 512, h: 420, rand: '#1d6470' }))); A.platz.forEach((k, ort) => W.coilHome[k].copy(platz0[ort])); const z = W.zeichne(A); neuBild(W.zeichTafel, z); W.zeichnung = z.toDataURL('image/jpeg', .8); neuBild(W.wkzTafel, X.schild([['Werkzeugkarte', 62], [A.wkz, 54]], { bg: '#fffdf2', h: 330, rand: '#1d6470' })); };
   // Dorn der Haspel und aufgelegtes Coil
   { const d = new Bau(); d.c(m.stahl, .1, .55, 0, 0, .2, 'z'); for (let i = 0; i < 4; i++) { const a = i * PI / 2; d.b(m.gelb, .16, .1, .34, Math.cos(a) * .19, Math.sin(a) * .19, .25, .02, 0, 0, a); } W.dorn = d.fertig(scene); W.dorn.position.set(-10, 1.25, -3.25); }
   // Bandweg

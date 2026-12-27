@@ -78,7 +78,7 @@ https://github.com/karlnorling/iso-safety-signs
 
 ----------------------------------------
 Stimmen (assets/ton): mit KI erzeugt, keine Aufnahmen der gezeigten Personen
-Ayla und Jupp: Supertonic 3, Supertone Inc., Modell unter OpenRAIL-M, Beispielcode MIT
+Ayla, Jupp und die Vorlesestimme: Supertonic 3, Supertone Inc., Modell unter OpenRAIL-M, Beispielcode MIT
 https://github.com/supertone-inc/supertonic
 Marek: Piper mit der Stimme "Thorsten" von Thorsten Müller, CC0
 https://github.com/thorstenMueller/Thorsten-Voice

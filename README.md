@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 2.3.0**
+**Version 3.0.0**
 
 ## Spielen
 
@@ -18,7 +18,14 @@ Ein Doppelklick auf `index.html` genügt nicht. Das Spiel braucht eine Webadress
 - Fachwörter mit Bild: `js/glossar.js`
 - Werkhof und Landschaft: `js/hof.js`, freies Spiel: `js/arcade.js`, Stimmen: `js/stimme.js`, Fahrzeuge: `js/fahrzeuge.js`
 - Arcade für den Unterricht ausblenden: `?arcade=0` an die Adresse hängen
+- Sechs Aufträge mit eigenen Maßen (`WERKE` in `js/inhalte.js`). Für alle denselben: `?auftrag=1` bis `?auftrag=6` an die Adresse hängen
 - Der Knopf „Überspringen“ ist hier ausgeschaltet. Er lässt sich im Spiel unter Einstellungen mit „Testmodus einschalten“ aktivieren.
+
+## Für Lehrkräfte
+
+https://scholldav-sketch.github.io/Hoennewerk/auswertung.html
+
+Lernende geben am Ende einen Ergebnis-Code ohne Namen ab. Die Seite zeigt daraus, bei welchen Themen die Klasse Fehler gemacht hat. Die Codes bleiben im Browser.
 
 ## Daten
 
@@ -28,6 +35,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **3.0.0** (27.12.2026): Sechs wechselnde Aufträge, Vorlesen von Aufgaben, Tipps und Rückmeldungen, kürzere Sätze, Ergebnis-Code und Auswertung für Lehrkräfte
 - **2.3.0** (27.12.2026): Stapler, Hubwagen, Bulli, Autos und Lkw neu modelliert, Räder drehen und lenken
 - **2.2.0** (27.12.2026): Vier Spielfiguren zur Auswahl (Lena, Mia, Ben, Deniz), sie sitzen beim Fahren selbst auf dem Stapler
 - **2.1.1** (27.12.2026): Jupp klingt natürlicher, ohne Toneffekt
