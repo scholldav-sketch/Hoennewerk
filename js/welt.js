@@ -3,8 +3,8 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as klon } from 'three/addons/utils/SkeletonUtils.js';
-import * as X from './textur.js?v=2612271614';
-import { bauHof } from './hof.js?v=2612271614';
+import * as X from './textur.js?v=2612271653';
+import { bauHof } from './hof.js?v=2612271653';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 
 export async function bau(scene, stufe, melde) {
@@ -243,13 +243,17 @@ export async function bau(scene, stufe, melde) {
       const G = new T.Group(); o.scale.multiplyScalar(.01); G.add(o); G.position.set(x, 0, z); G.rotation.y = ry; scene.add(G); const mix = new T.AnimationMixer(o), cl = {}; g.animations.forEach(a => cl[a.name] = mix.clipAction(a)); cl.idle && cl.idle.play(); if (cl.idle) cl.idle.time = X.rnd() * 3; wand(x - .32, x + .32, z - .32, z + .32); W.leute[id] = { G, mix, cl, akt: 'idle', hit: W.hit[W.hit.length - 1], heim: [x, z, ry], weg: null }; } catch (e) { console.warn('Figur fehlt', name, e); } melde('Kollegen', .7 + ++fertig * .08); };
   // textures liegen "von oben" im glTF-Sinn: flipY bleibt an, weil die UVs aus FBX stammen
   await Promise.all([wer('ayla', 'ayla', 8.5, 4.2, PI + .25), wer('marek', 'marek', -9.0, 4.7, 2.6), wer('jupp', 'jupp', 7.6, -4.2, 2.2)]);
-  // Fahrer auf dem Stapler: Marek selbst und der Azubi (gleiche Figur, blauer Helm, andere Kleidung), beide in Sitzhaltung
-  if (W.leute.marek) for (const k of ['marek', 'azubi']) { const o = klon(W.leute.marek.G.children[0]), G = new T.Group(); G.add(o); if (k === 'azubi') o.traverse(e => { if (!e.isMesh) return; const um = a => { const n = a.clone(); if (a.userData.teil === 'helmet') { n.color.set('#2f6fd0'); n.map = null; } if (a.userData.teil === 'body') n.color.set('#8fb0d8'); return n; }; e.material = Array.isArray(e.material) ? e.material.map(um) : um(e.material); });
+  // Fahrer auf dem Stapler: Marek in Sitzhaltung
+  if (W.leute.marek) for (const k of ['marek']) { const o = klon(W.leute.marek.G.children[0]), G = new T.Group(); G.add(o);
     scene.add(G); G.updateMatrixWorld(true); const kn = n => o.getObjectByName('Bip01_' + n), p1 = V(0, 0, 0), p2 = V(0, 0, 0), qd = new T.Quaternion(), qw = new T.Quaternion(), qp = new T.Quaternion(); const ziel = (a, b, x, y, z) => { const A = kn(a), B = kn(b); if (!A || !B) return; A.getWorldPosition(p1); B.getWorldPosition(p2); qd.setFromUnitVectors(p2.sub(p1).normalize(), V(x, y, z).normalize()); A.getWorldQuaternion(qw); A.parent.getWorldQuaternion(qp); A.quaternion.copy(qp.invert().multiply(qd.multiply(qw))); A.updateMatrixWorld(true); };
     // Figur schaut nach +z, links ist +x
     for (const [q, n] of [[1, 'L'], [-1, 'R']]) { ziel(n + '_Thigh', n + '_Calf', q * .16, -.12, 1); ziel(n + '_Calf', n + '_Foot', q * .02, -1, .12); ziel(n + '_Foot', n + '_Toe0', q * .1, -.25, 1); ziel(n + '_UpperArm', n + '_Forearm', q * .22, -.75, .62); ziel(n + '_Forearm', n + '_Hand', q * -.25, .18, 1); }
     const h = kn('Pelvis').getWorldPosition(V(0, 0, 0)); G.position.set(-.3 - h.z, 1.0 - h.y, h.x); G.rotation.y = PI / 2; W.fahrer.add(G); W.sitz[k] = G; }
   W.fahrerIst('marek');
+  // Gewählte Spielfigur: feste Haltungen, sitzend für den Stapler und stehend für den Hubwagen
+  { const sitz = new T.Group(); W.fahrer.add(sitz); W.sitz.azubi = sitz; W.steh = new T.Group(); sitz.visible = false; let dran = ''; const bild = (n, farbe = 1) => { const q = TL.load('assets/' + n); if (farbe) q.colorSpace = T.SRGBColorSpace; q.anisotropy = 4; return q; };
+    W.figur = async id => { if (dran === id) return; dran = id; const frau = id === 'lena' || id === 'mia'; try { const g = await L.loadAsync(`assets/figuren/${id}.glb`); if (dran !== id) return; const mats = { koerper: M(frau ? { map: bild('f101_body_color.jpg'), normalMap: bild('f101_body_normal.jpg', 0), roughness: .85 } : { map: bild('figuren/anzug_m.jpg'), roughness: .85 }), kopf: M({ map: bild(`figuren/${id}_kopf.jpg`), roughness: .6 }) }; if (frau) mats.haar = M({ map: bild(`figuren/${id}_haar.png`), roughness: .8, transparent: true, depthWrite: false, side: 2 });
+      for (const [n, ort] of [['sitz', sitz], ['steh', W.steh]]) { ort.clear(); for (const k of [...g.scene.getObjectByName(n).children]) { k.material = mats[k.name.split('_')[1]]; k.castShadow = true; k.receiveShadow = true; k.renderOrder = k.name.endsWith('haar') ? 2 : 0; ort.add(k); } } } catch (e) { console.warn('Spielfigur fehlt', id, e); dran = ''; } }; }
   wand(-30, -17.75, -30, 30); wand(17.7, 18.6, -30, -7.1); wand(17.7, 18.6, -1.9, 30); wand(-30, 18.45, -30, -10.7); wand(-30, 18.45, 10.7, 30);
 
   // ---------- Bewegung ----------
