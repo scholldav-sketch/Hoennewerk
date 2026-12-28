@@ -1,13 +1,14 @@
-import { ausstatten, kranflasche, plantafel } from './ausstattung.js?v=2612281419';
-import { pausenBau } from './pausen.js?v=2612281419';
+import { ausstatten, kranflasche, plantafel } from './ausstattung.js?v=2612281506';
+import { pausenBau } from './pausen.js?v=2612281506';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as klon } from 'three/addons/utils/SkeletonUtils.js';
-import * as X from './textur.js?v=2612281419';
-import { bauHof } from './hof.js?v=2612281419';
-import { fahrzeugBau } from './fahrzeuge.js?v=2612281419';
+import * as X from './textur.js?v=2612281506';
+import { bauHof } from './hof.js?v=2612281506';
+import { fahrzeugBau } from './fahrzeuge.js?v=2612281506';
+import { ausruesten, amGesicht } from './psa.js?v=2612281506';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 
 export async function bau(scene, stufe, melde) {
@@ -244,7 +245,7 @@ export async function bau(scene, stufe, melde) {
   // ---------- Kollegen (Microsoft Rocketbox, MIT) ----------
   const L = new GLTFLoader(), TL = new T.TextureLoader(); let fertig = 0;
   const wer = async (name, id, x, z, ry, helm = 1) => { try { const g = await L.loadAsync(`assets/${name}.glb`), o = g.scene; const holt = {}; o.traverse(k => { if (!k.isMesh) return; k.castShadow = true; k.receiveShadow = true; k.frustumCulled = false; const mk = mt => { const nm = mt.name; if (holt[nm]) return holt[nm]; const op = nm.includes('opacity'), mp = TL.load(`assets/${nm}_color.${op ? 'png' : 'jpg'}`), no = TL.load(`assets/${op ? "m111_tools" : nm}_normal.jpg`); mp.colorSpace = T.SRGBColorSpace; mp.anisotropy = 4; mp.wrapS = mp.wrapT = no.wrapS = no.wrapT = T.RepeatWrapping; const mt2 = M({ map: mp, normalMap: no, roughness: nm.includes('helmet') ? .35 : nm.includes('head') ? .55 : .85, metalness: 0, transparent: op, depthWrite: !op, envMapIntensity: .8 }); mt2.userData.teil = nm.split('_')[1]; return holt[nm] = mt2; }; k.material = Array.isArray(k.material) ? k.material.map(mk) : mk(k.material); });
-      const G = new T.Group(); o.scale.multiplyScalar(.01); G.add(o); G.position.set(x, 0, z); G.rotation.y = ry; scene.add(G); const mix = new T.AnimationMixer(o), cl = {}; g.animations.forEach(a => cl[a.name] = mix.clipAction(a)); cl.idle && cl.idle.play(); if (cl.idle) cl.idle.time = X.rnd() * 3; wand(x - .32, x + .32, z - .32, z + .32); W.leute[id] = { G, mix, cl, akt: 'idle', hit: W.hit[W.hit.length - 1], heim: [x, z, ry], weg: null }; } catch (e) { console.warn('Figur fehlt', name, e); } melde('Kollegen', .7 + ++fertig * .08); };
+      const G = new T.Group(); o.scale.multiplyScalar(.01); G.add(o); G.position.set(x, 0, z); G.rotation.y = ry; scene.add(G); const mix = new T.AnimationMixer(o), cl = {}; g.animations.forEach(a => cl[a.name] = mix.clipAction(a)); cl.idle && cl.idle.play(); if (cl.idle) cl.idle.time = X.rnd() * 3; wand(x - .32, x + .32, z - .32, z + .32); W.leute[id] = { G, mix, cl, akt: 'idle', hit: W.hit[W.hit.length - 1], heim: [x, z, ry], weg: null }; ausruesten(id, G); } catch (e) { console.warn('Figur fehlt', name, e); } melde('Kollegen', .7 + ++fertig * .08); };
   // textures liegen "von oben" im glTF-Sinn: flipY bleibt an, weil die UVs aus FBX stammen
   await Promise.all([wer('ayla', 'ayla', 8.5, 4.2, PI + .25), wer('marek', 'marek', -9.0, 4.7, 2.6), wer('jupp', 'jupp', 7.6, -4.2, 2.2)]);
   // Fahrer auf dem Stapler: Marek in Sitzhaltung
@@ -257,7 +258,7 @@ export async function bau(scene, stufe, melde) {
   // Gewählte Spielfigur: feste Haltungen, sitzend für den Stapler und stehend für den Hubwagen
   { const sitz = new T.Group(); W.fahrer.add(sitz); W.sitz.azubi = sitz; W.steh = new T.Group(); sitz.visible = false; let dran = ''; const bild = (n, farbe = 1) => { const q = TL.load('assets/' + n); if (farbe) q.colorSpace = T.SRGBColorSpace; q.anisotropy = 4; return q; };
     W.figur = async id => { if (dran === id) return; dran = id; const frau = id === 'lena' || id === 'mia'; try { const g = await L.loadAsync(`assets/figuren/${id}.glb`); if (dran !== id) return; const mats = { koerper: M(frau ? { map: bild('f101_body_color.jpg'), normalMap: bild('f101_body_normal.jpg', 0), roughness: .85 } : { map: bild('figuren/anzug_m.jpg'), roughness: .85 }), kopf: M({ map: bild(`figuren/${id}_kopf.jpg`), roughness: .6 }) }; if (frau) mats.haar = M({ map: bild(`figuren/${id}_haar.png`), roughness: .8, transparent: true, depthWrite: false, side: 2 });
-      for (const [n, ort] of [['sitz', sitz], ['steh', W.steh]]) { ort.clear(); for (const k of [...g.scene.getObjectByName(n).children]) { k.material = mats[k.name.split('_')[1]]; k.castShadow = true; k.receiveShadow = true; k.renderOrder = k.name.endsWith('haar') ? 2 : 0; ort.add(k); } } } catch (e) { console.warn('Spielfigur fehlt', id, e); dran = ''; } }; }
+      for (const [n, ort] of [['sitz', sitz], ['steh', W.steh]]) { ort.clear(); for (const k of [...g.scene.getObjectByName(n).children]) { k.material = mats[k.name.split('_')[1]]; k.castShadow = true; k.receiveShadow = true; k.renderOrder = k.name.endsWith('haar') ? 2 : 0; ort.add(k); } const kopf = ort.children.find(k => k.name.endsWith('kopf')); if (kopf) amGesicht(ort, kopf); } } catch (e) { console.warn('Spielfigur fehlt', id, e); dran = ''; } }; }
   wand(-30, -17.75, -30, 30); wand(17.7, 18.6, -30, -7.1); wand(17.7, 18.6, -1.9, 30); wand(-30, 18.45, -30, -10.7); wand(-30, 18.45, 10.7, 30);
 
   // ---------- Bewegung ----------
