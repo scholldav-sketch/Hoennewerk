@@ -1,9 +1,9 @@
 // Werkhof, Nachbarschaft und Landschaft. Hof: x 18.3..60, z -22..22
-import { verwaltung, hydrant } from './aussen.js?v=2612272334';
+import { verwaltung, hydrant } from './aussen.js?v=2612280921';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as X from './textur.js?v=2612272334';
+import * as X from './textur.js?v=2612280921';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), R = (a, b) => a + X.rnd() * (b - a), glatt = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 export function bauHof(scene, W, m, M, tafel, stufe) {
   const t = X.tex, wand = (x0, x1, z0, z1) => W.hit.push([x0, x1, z0, z1]), Bau = W.Bau;

@@ -1,6 +1,6 @@
 // Fahrzeuge aus geformten Karosserieflächen. Schnauze zeigt immer nach +x.
 import * as T from 'three';
-import * as X from './textur.js?v=2612272334';
+import * as X from './textur.js?v=2612280921';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), kl = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 // Weiche Kurve durch Stützpunkte [[x, y], ...]
 const kurve = P => x => { if (x <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (x <= P[i][0]) { const [a, c] = P[i - 1], [b, d] = P[i], t = (x - a) / (b - a), s = i => { const l = P[Math.max(0, i - 1)], r = P[Math.min(P.length - 1, i + 1)]; return (r[1] - l[1]) / (r[0] - l[0] || 1); }, h = b - a, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * c + (t3 - 2 * t2 + t) * h * s(i - 1) + (-2 * t3 + 3 * t2) * d + (t3 - t2) * h * s(i); } return P[P.length - 1][1]; };

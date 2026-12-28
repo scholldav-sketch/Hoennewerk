@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 3.3.0**
+**Version 4.0.0**
 
 ## Spielen
 
@@ -12,9 +12,18 @@ Die Adresse funktioniert, sobald GitHub Pages eingeschaltet ist: **Settings > Pa
 
 Ein Doppelklick auf `index.html` genügt nicht. Das Spiel braucht eine Webadresse.
 
+## Kapitel
+
+- **Lehrwerkstatt**: Lernfeld 1 der Industriemechaniker, Fertigen von Bauelementen mit handgeführten Werkzeugen
+- **Frühschicht im Stanzwerk**: Presse rüsten und eine Serie fertigen, allein oder zu zweit, dazu Arcade
+- Geplant: Spritzguss, Pneumatik
+
+Jedes Kapitel hat einen eigenen Kreis der vollständigen Handlung und einen eigenen Spielstand.
+
 ## Anpassen
 
 - Aufgaben, Tipps, Werte und Notizen: `js/inhalte.js`
+- Lehrwerkstatt: Texte und Aufgaben `js/werkinhalt.js`, Ablauf `js/werkstatt.js`, Raum `js/werkraum.js`
 - Fachwörter mit Bild: `js/glossar.js`
 - Werkhof und Landschaft: `js/hof.js`, freies Spiel: `js/arcade.js`, Stimmen: `js/stimme.js`, Fahrzeuge: `js/fahrzeuge.js`
 - Arcade für den Unterricht ausblenden: `?arcade=0` an die Adresse hängen
@@ -35,6 +44,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **4.0.0** (28.12.2026): Kapitelauswahl nach der Figur, neues Kapitel „Lehrwerkstatt“ (Winkel von Hand anreißen, sägen, feilen, entgraten, biegen, prüfen), Auswertung für beide Kapitel
 - **3.3.0** (27.12.2026): Verwaltungsgebäude mit eingerichteten Räumen hinter durchsichtigen Fenstern und Türen, Toiletten weiter rechts
 - **3.2.0** (27.12.2026): Pausenecke mit Snack- und Getränkeautomat, begehbare Toiletten, neue Fenster und Eingang am Verwaltungsgebäude, neuer Hydrant, Magnetwand mit Arbeitsplan, Meldeblock (Verbandbuch)
 - **3.1.0** (27.12.2026): Feuerlöscher, Verbandkasten und Verbandbuch, neue Ölstation mit Behältern für Lappen, Kranhaken hängt bereit, Schilder mit Pfosten
