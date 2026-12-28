@@ -1,9 +1,9 @@
 // Zweites Kapitel: Lehrwerkstatt. Eigener Kreis der vollständigen Handlung, Lernfeld 1
 import * as T from 'three';
-import * as X from './textur.js?v=2612281506';
-import { raum, juppKopf, messbild } from './kern.js?v=2612281506';
-import { TEIL, STUFEN2, INFO2, LEIT2, PSA2, FRAGEN2, FOLGE2, MITTEL2, FOLGEW, RECH2, WAHL2, GESP2, SPANN2, HOLZ2, REFL2, VORSATZ, KRIT2 } from './werkinhalt.js?v=2612281506';
-import { THEMEN2 } from './team.js?v=2612281506';
+import * as X from './textur.js?v=2612282104';
+import { raum, juppKopf, messbild } from './kern.js?v=2612282104';
+import { TEIL, STUFEN2, INFO2, LEIT2, PSA2, FRAGEN2, FOLGE2, MITTEL2, FOLGEW, RECH2, WAHL2, GESP2, SPANN2, HOLZ2, REFL2, VORSATZ, KRIT2 } from './werkinhalt.js?v=2612282104';
+import { THEMEN2 } from './team.js?v=2612282104';
 const V = (x, y, z) => new T.Vector3(x, y, z), PI = Math.PI, kl = T.MathUtils.clamp, de = (n, s = 1) => n.toLocaleString('de-DE', { minimumFractionDigits: s, maximumFractionDigits: s });
 export const neuW = () => ({ v: 1, st: 0, f: {}, info: [], psa: 0, plan: { folge: [], w: {} }, wahl: {}, frag: {}, ft: {}, fertig: [], skip: [], tipps: {}, sek: 0, id: Math.random() * 1024 | 0, hand: '', ziel: '', teile: 0, m1: 0, m2: 0, L: 0, schl: 0, grat: [], off: 0, w: 0, krumm: 0, mess: {}, urteil: {}, selbst: [0, 0, 0, 0], vor: -1, log: [], ende: 0 });
 export function starteWerkstatt(Q, stand0) {
