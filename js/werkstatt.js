@@ -1,9 +1,9 @@
 // Zweites Kapitel: Lehrwerkstatt. Eigener Kreis der vollständigen Handlung, Lernfeld 1
 import * as T from 'three';
-import * as X from './textur.js?v=2612281110';
-import { werkraum } from './werkraum.js?v=2612281110';
-import { TEIL, STUFEN2, INFO2, LEIT2, PSA2, FRAGEN2, FOLGE2, MITTEL2, FOLGEW, RECH2, WAHL2, GESP2, SPANN2, HOLZ2, REFL2, VORSATZ, KRIT2 } from './werkinhalt.js?v=2612281110';
-import { THEMEN2 } from './team.js?v=2612281110';
+import * as X from './textur.js?v=2612281419';
+import { werkraum } from './werkraum.js?v=2612281419';
+import { TEIL, STUFEN2, INFO2, LEIT2, PSA2, FRAGEN2, FOLGE2, MITTEL2, FOLGEW, RECH2, WAHL2, GESP2, SPANN2, HOLZ2, REFL2, VORSATZ, KRIT2 } from './werkinhalt.js?v=2612281419';
+import { THEMEN2 } from './team.js?v=2612281419';
 const V = (x, y, z) => new T.Vector3(x, y, z), PI = Math.PI, kl = T.MathUtils.clamp, de = (n, s = 1) => n.toLocaleString('de-DE', { minimumFractionDigits: s, maximumFractionDigits: s });
 export const neuW = () => ({ v: 1, st: 0, f: {}, info: [], psa: 0, plan: { folge: [], w: {} }, wahl: {}, frag: {}, ft: {}, fertig: [], skip: [], tipps: {}, sek: 0, id: Math.random() * 1024 | 0, hand: '', ziel: '', teile: 0, m1: 0, m2: 0, L: 0, schl: 0, grat: [], off: 0, w: 0, krumm: 0, mess: {}, urteil: {}, selbst: [0, 0, 0, 0], vor: -1, log: [], ende: 0 });
 export function starteWerkstatt(Q, stand0) {
@@ -144,6 +144,17 @@ export function starteWerkstatt(Q, stand0) {
 let werkstattRaum = null;
 
 // In der Lehrwerkstatt trägt Jupp keinen Helm mit Gesichtsschutz, sondern eine Schutzbrille
-function juppKopf(J, helm) { let H, r, l; J.G.updateWorldMatrix(true, true); J.G.traverse(o => { if (o.isMesh && o.geometry.index && [4824, 636, 324].includes(o.geometry.index.count) && !o.userData.brille) o.visible = !!helm; if (o.isBone) { if (/Bip01_Head$/.test(o.name)) H = o; if (/REye$/.test(o.name)) r = o; if (/LEye$/.test(o.name)) l = o; } });
-  if (!J.brille && H && r && l) { const a = r.getWorldPosition(V(0, 0, 0)), b = l.getWorldPosition(V(0, 0, 0)), g = new T.Group(), M = o => new T.MeshStandardMaterial(o), ra = M({ color: '#20272a', roughness: .35 }), gl = new T.MeshStandardMaterial({ color: '#dcecf0', transparent: true, opacity: .22, roughness: .04, metalness: .3, depthWrite: false }), box = (w, h, d, x, y, z, m) => { const k = new T.Mesh(new T.BoxGeometry(w, h, d), m); k.position.set(x, y, z); k.userData.brille = 1; g.add(k); return k; }; for (const s of [-1, 1]) { const q = box(.056, .036, .002, s * .034, -.001, 0, gl); q.rotation.y = s * .1; const o = box(.071, .005, .005, s * .034, .018, 0, ra); o.rotation.y = s * .1; box(.003, .03, .04, s * .066, 0, -.024, gl); const t = box(.004, .008, .105, s * .071, .011, -.055, ra); t.rotation.y = -s * .06; } box(.014, .006, .005, 0, .012, .003, ra); const x = b.clone().sub(a).normalize(), y = V(0, 1, 0), z = x.clone().cross(y).normalize(); const f = V(Math.sin(J.G.rotation.y), 0, Math.cos(J.G.rotation.y)); if (z.dot(f) < 0) { z.negate(); x.negate(); } y.copy(z).cross(x).normalize(); g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z)); g.position.copy(a).add(b).multiplyScalar(.5).addScaledVector(z, .029).addScaledVector(y, -.003); J.G.parent.add(g); g.updateWorldMatrix(true, true); H.attach(g); J.brille = g; }
+function juppKopf(J, helm) { let H, r, l; J.G.updateMatrixWorld(true); J.G.traverse(o => { if (o.isMesh && o.geometry.index && [4824, 636, 324].includes(o.geometry.index.count) && !o.userData.brille) o.visible = !!helm; if (o.isBone) { if (/Bip01_Head$/.test(o.name)) H = o; if (/REye$/.test(o.name)) r = o; if (/LEye$/.test(o.name)) l = o; } });
+  if (!J.brille && H && r && l) { const a = r.getWorldPosition(V(0, 0, 0)), b = l.getWorldPosition(V(0, 0, 0)), g = schutzbrille(); const x = b.clone().sub(a).normalize(), y = V(0, 1, 0), z = x.clone().cross(y).normalize(); const f = a.clone().add(b).multiplyScalar(.5).sub(H.getWorldPosition(V(0, 0, 0))); if (z.dot(f) < 0) { z.negate(); x.negate(); } y.copy(z).cross(x).normalize(); g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z)); g.position.copy(a).add(b).multiplyScalar(.5); J.G.parent.add(g); g.updateWorldMatrix(true, true); H.attach(g); J.brille = g; }
   if (J.brille) J.brille.visible = !helm; }
+
+// Schutzbrille: gebogene Scheibe mit Nasenausschnitt, Rahmen und Bügel. Maße in mm, Ursprung zwischen den Augen, +z nach vorn
+function schutzbrille() { const g = new T.Group(), K = 1000, ra = new T.MeshStandardMaterial({ color: '#17324a', roughness: .3, metalness: .1 }), gu = new T.MeshStandardMaterial({ color: '#e0a800', roughness: .5 }), gl = new T.MeshStandardMaterial({ color: '#bfe0ea', transparent: true, opacity: .3, roughness: .03, metalness: .55, side: 2, depthWrite: false });
+  const add = (geo, m, tr = 0) => { const k = new T.Mesh(geo, m); k.userData.brille = 1; k.castShadow = !tr; k.renderOrder = tr ? 3 : 0; g.add(k); return k; }, kurve = P => new T.CatmullRomCurve3(P.map(p => V(p[0] / K, p[1] / K, p[2] / K)));
+  const bogen = [[-83, -26], [-79, -6], [-68, 14], [-52, 29], [-32, 39], [-12, 45], [12, 45], [32, 39], [52, 29], [68, 14], [79, -6], [83, -26]], c = kurve(bogen.map(([x, z]) => [x, 0, z])), gl2 = (a, b, v) => { const t = T.MathUtils.clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const oben = x => 21 - 5 * gl2(50, 83, Math.abs(x)), unten = x => { const q = Math.abs(x); return -4 - 21 * gl2(7, 24, q) + 17 * gl2(48, 83, q); }, N = 60, R = 6, po = [], ix = [], O = [], U = [];
+  for (let i = 0; i <= N; i++) { const p = c.getPointAt(i / N), x = p.x * K, z = p.z * K, a = oben(x), b = unten(x); O.push([x, a, z + 1]); U.push([x, b, z]); for (let k = 0; k <= R; k++) po.push(p.x, (a + (b - a) * k / R) / K, p.z - .002 * (k / R) * (k / R)); if (i < N) for (let k = 0; k < R; k++) { const q = i * (R + 1) + k; ix.push(q, q + 1, q + R + 1, q + 1, q + R + 2, q + R + 1); } }
+  const L = new T.BufferGeometry(); L.setAttribute('position', new T.Float32BufferAttribute(po, 3)); L.setIndex(ix); L.computeVertexNormals(); add(L, gl, 1);
+  add(new T.TubeGeometry(kurve(O), 90, .0024, 10), ra); add(new T.TubeGeometry(kurve(U), 90, .0014, 8), ra);
+  for (const s of [-1, 1]) { const h = add(new T.BoxGeometry(.006, .03, .012), ra); h.position.set(s * .0835, .004, -.028); add(new T.TubeGeometry(kurve([[s * 84, 10, -30], [s * 87, 11, -50], [s * 89, 10, -75], [s * 88, 6, -96], [s * 84, -10, -112]]), 40, .0028, 10), ra); const y = add(new T.BoxGeometry(.003, .006, .022), gu); y.position.set(s * .0885, .0108, -.052); }
+  return g; }

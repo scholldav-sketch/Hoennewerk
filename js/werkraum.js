@@ -1,6 +1,6 @@
 // Lehrwerkstatt: Raum, Werkbänke, Schraubstock, Handwerkzeuge
 import * as T from 'three';
-import { planBlatt } from './ausstattung.js?v=2612281110';
+import { planBlatt } from './ausstattung.js?v=2612281419';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 export function werkraum(W, X, stufe) {
   const m = W.m, Bau = W.Bau, M = o => new T.MeshStandardMaterial(o), R = X.rnd, G = new T.Group(), hit = [], wand = (a, b, c, d) => hit.push([a, b, c, d]);

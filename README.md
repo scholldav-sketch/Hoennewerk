@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 4.1.0**
+**Version 4.1.1**
 
 ## Spielen
 
@@ -44,6 +44,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **4.1.1** (28.12.2026): Jupps Schutzbrille mit Scheibe, Rahmen und Bügeln
 - **4.1.0** (28.12.2026): Arbeitsplan als Liste mit drei Spalten in Halle und Lehrwerkstatt, Werkzeugkunde als Informationsquelle, Anleitung mit Skizze und Legende beim Anreißen, klares Ziel beim Feilen, Höchstmaß und Mindestmaß getrennt, Jupp in der Lehrwerkstatt ohne Helm
 - **4.0.0** (28.12.2026): Kapitelauswahl nach der Figur, neues Kapitel „Lehrwerkstatt“ (Winkel von Hand anreißen, sägen, feilen, entgraten, biegen, prüfen), Auswertung für beide Kapitel
 - **3.3.0** (27.12.2026): Verwaltungsgebäude mit eingerichteten Räumen hinter durchsichtigen Fenstern und Türen, Toiletten weiter rechts
