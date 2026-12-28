@@ -1,5 +1,5 @@
 // Fachinhalte der Schicht, Zielgruppe: 1. Ausbildungsjahr.
-export const VERSION = '4.0.0';
+export const VERSION = '4.1.0';
 // Hier lassen sich Texte, Werte und Tipps ohne 3D-Kenntnisse ändern.
 // Sechs Aufträge. n = Schenkellänge, tol = erlaubte Abweichung, b = Teilebreite, s = Steg, t = Blechdicke, r = Innenradius, band = Bandbreite (alles in mm)
 // st = Werkstoff, tau = Scherfestigkeit in N/mm², sl = Schnittlinie in mm, gew = Werkzeuggewicht in kg, zuviel = so viel ist das Erststück nach dem Rüsten zu lang
@@ -42,6 +42,7 @@ export const INFOS = {
 export const LEITFRAGEN = ['Was soll ich herstellen, wie viel und woraus?', 'Welche Maße sind wichtig und wie genau müssen sie sein?', 'Welche Gefahren gibt es und wie schütze ich mich?', 'Wie sichere ich die Presse, bevor ich hineingreife?', 'Was sagt die Werkzeugkarte über Einbau und Vorschub?', 'Was muss vor dem Start geprüft werden?', 'Worauf achten die erfahrenen Kollegen?'];
 
 export const ABLAUF = ['Coil auswählen und auf die Haspel legen', 'Werkzeug einbauen und spannen', 'Band einfädeln', 'Schutzeinrichtungen prüfen, Einrichtung kontrollieren lassen', 'Erststück fertigen und messen', 'Serie fahren und Stichproben ziehen', 'Ergebnis kontrollieren und Schicht übergeben', 'Sichtprüfung der Anlage', 'Presse stillsetzen, ausschalten, abschließen und Stößel sichern'];
+export const MITTEL = ['Hallenkran, Anschlagmittel, Handschuhe', 'Stapler, Werkzeugkarte, Handwerkzeug', 'Haspel, Vorschubgerät, Handschuhe', 'Not-Halt, Schutztür, Checkliste', 'Bedienpult, Messschieber', 'Presse, Messschieber, Regelkarte', 'Prüfprotokoll, Schichtbuch', 'Betriebsanweisung, Checkliste', 'Hauptschalter, Schloss, Sicherungsbolzen'];
 export const FOLGE = [7, 0, 8, 1, 2, 3, 4, 5, 6]; // eine von mehreren richtigen Reihenfolgen
 // Rückfrage, wenn Schritt a im Plan erst nach Schritt b steht
 export const RUECKFRAGEN = [
