@@ -1,14 +1,14 @@
-import { ausstatten, kranflasche, plantafel } from './ausstattung.js?v=2612282104';
-import { pausenBau } from './pausen.js?v=2612282104';
+import { ausstatten, kranflasche, plantafel } from './ausstattung.js?v=2612282343';
+import { pausenBau } from './pausen.js?v=2612282343';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as klon } from 'three/addons/utils/SkeletonUtils.js';
-import * as X from './textur.js?v=2612282104';
-import { bauHof } from './hof.js?v=2612282104';
-import { fahrzeugBau } from './fahrzeuge.js?v=2612282104';
-import { ausruesten, amGesicht } from './psa.js?v=2612282104';
+import * as X from './textur.js?v=2612282343';
+import { bauHof } from './hof.js?v=2612282343';
+import { fahrzeugBau } from './fahrzeuge.js?v=2612282343';
+import { ausruesten, amGesicht } from './psa.js?v=2612282343';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 
 export async function bau(scene, stufe, melde) {
@@ -165,7 +165,7 @@ export async function bau(scene, stufe, melde) {
   h.b(m.dunkel, .07, 2, .07, 25.4, 1, 3.4).b(m.dunkel, .07, 2, .07, 27, 1, 3.4).b(m.hell, 1.7, 1.05, .05, 26.2, 1.55, 3.4, .01); wand(25.3, 27.1, 3.2, 3.6);
   // Halle 2
   h.b(m.dunkel, .12, 2.5, 2.2, -17.97, 1.25, 1).b(m.hell, .1, 2.3, 2, -17.9, 1.2, 1, .02).b(m.alu, .05, .14, .04, -17.82, 1.1, .2);
-  tafel(X.schild([['Halle 2: Kunststoff', 44], ['Spritzguss im Aufbau', 36]], { bg: '#1f5fa8', fg: '#fff', h: 200 }), 1.9, .74, -17.985, 2.95, 1, PI / 2);
+  tafel(X.schild([['Halle 2: Kunststoff', 44], ['Spritzguss', 40]], { bg: '#1f5fa8', fg: '#fff', h: 200 }), 1.9, .74, -17.985, 2.95, 1, PI / 2);
   W.halle = h.fertig(scene);
 
   // ---------- Schilder ----------

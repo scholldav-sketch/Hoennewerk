@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 4.3.0**
+**Version 4.4.0**
 
 ## Spielen
 
@@ -27,7 +27,7 @@ Jedes Kapitel hat einen eigenen Kreis der vollständigen Handlung und einen eige
 - Aufgaben, Tipps, Werte und Notizen: `js/inhalte.js`
 - Lehrwerkstatt: Texte und Aufgaben `js/werkinhalt.js`, Ablauf `js/werkstatt.js`, Raum `js/werkraum.js`
 - Bohren: Texte `js/bohrinhalt.js`, Ablauf `js/bohren.js`, Maschine `js/bohrmaschine.js`. Gemeinsame Technik neuer Kapitel: `js/kern.js`
-- Spritzguss: Texte `js/spritzinhalt.js`, Ablauf `js/spritzguss.js`, Raum und Maschine `js/spritzmaschine.js`
+- Spritzguss: Texte `js/spritzinhalt.js`, Ablauf `js/spritzguss.js`, Halle 2 `js/spritzhalle.js`, Maschine `js/spritzmaschine.js`
 - Fachwörter mit Bild: `js/glossar.js`
 - Werkhof und Landschaft: `js/hof.js`, freies Spiel: `js/arcade.js`, Stimmen: `js/stimme.js`, Fahrzeuge: `js/fahrzeuge.js`
 - Arcade für den Unterricht ausblenden: `?arcade=0` an die Adresse hängen
@@ -48,6 +48,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **4.4.0** (29.12.2026): Spritzguss spielt jetzt in Halle 2, einer eigenen Industriehalle mit drei Maschinen, Silos, Materiallager und Werkzeugregal. Gehörschutz gehört dort zur Schutzausrüstung
 - **4.3.0** (28.12.2026): Neues Kapitel „Spritzguss“ mit eigenem Raum, Spritzgießmaschine, Fehlerkatalog und eigenem Kreis der vollständigen Handlung, Auswertung für alle vier Kapitel, neue Fachwörter mit Bild
 - **4.2.0** (28.12.2026): Neues Kapitel „Bohren“ an der Säulenbohrmaschine mit eigenem Kreis der vollständigen Handlung, neue Bohrmaschine, Auswertung für alle drei Kapitel, Schutzbrille und Gehörschutz für alle in der Halle, realistischere Hupen
 - **4.1.1** (28.12.2026): Jupps Schutzbrille mit Scheibe, Rahmen und Bügeln
