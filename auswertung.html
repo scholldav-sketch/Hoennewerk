@@ -27,11 +27,11 @@ button{font:600 16px/1.2 Barlow,Arial;min-height:46px;padding:9px 16px;border:0;
 <p class="hin">Lernende finden den Code in ihrer Mappe unter „Code“ und am Ende des Kapitels. Codes aus allen Kapiteln dürfen gemischt sein. Davor darf ein Kürzel stehen, zum Beispiel „P3: Code“. Bitte keine Namen verwenden. Die Codes bleiben in diesem Browser und werden nirgendwohin gesendet.</p></section>
 <div id="feh"></div><p id="bh" class="feh" hidden style="border-color:var(--ora);background:#fff6e0">Das sind erfundene Beispieldaten.</p><div id="aus"></div></main><div id="tip" hidden></div>
 <script type="module">
-import { dekodiere, kodiere, THEMEN as TH1, THEMEN2, THEMEN3, THEMEN4 } from './js/team.js?v=2612282343';
-import { WERKE, STUFEN } from './js/inhalte.js?v=2612282343';
-import { KRIT2 } from './js/werkinhalt.js?v=2612282343';
-import { KRIT3 } from './js/bohrinhalt.js?v=2612282343';
-import { KRIT4 } from './js/spritzinhalt.js?v=2612282343';
+import { dekodiere, kodiere, THEMEN as TH1, THEMEN2, THEMEN3, THEMEN4 } from './js/team.js?v=2612290022';
+import { WERKE, STUFEN } from './js/inhalte.js?v=2612290022';
+import { KRIT2 } from './js/werkinhalt.js?v=2612290022';
+import { KRIT3 } from './js/bohrinhalt.js?v=2612290022';
+import { KRIT4 } from './js/spritzinhalt.js?v=2612290022';
 const $ = i => document.getElementById(i), KRIT1 = ['Informieren und Planen', 'Sicher arbeiten', 'Genau messen und prüfen', 'Probleme lösen'];
 // Zwei Kapitel, jedes mit eigenen Themen: X Frühschicht, Y Lehrwerkstatt
 let kap = 'X', THEMEN = TH1, KRIT = KRIT1, alle = []; const KAP = { X: 'Frühschicht', Y: 'Lehrwerkstatt', Z: 'Bohren', V: 'Spritzguss' }, NEU = () => kap === 'V' ? 'Zusätzliche Probeschüsse' : kap === 'Z' ? 'Neue Bohrer und Platten' : 'Neue Rohteile'; const nimmKap = k => { kap = k; THEMEN = { X: TH1, Y: THEMEN2, Z: THEMEN3, V: THEMEN4 }[k]; KRIT = { X: KRIT1, Y: KRIT2, Z: KRIT3, V: KRIT4 }[k]; };
