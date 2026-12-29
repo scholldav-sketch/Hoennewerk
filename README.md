@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 4.6.4**
+**Version 4.7.0**
 
 ## Spielen
 
@@ -48,6 +48,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **4.7.0** (29.12.2026): Schnittbild beim Spritzen: Weg des Kunststoffs vom Trichter bis ins Werkzeug, im Takt der Maschine. Messaufgaben verraten die Lösung nicht mehr (Ablesewerte dichter beieinander, zweite Frage ohne Messwert)
 - **4.6.4** (29.12.2026): Jupp im Blaumann, ohne Werkzeuggürtel und Visier; Spielerinnen ohne Sprechfunkgerät; Kühlschläuche am Spritzgießwerkzeug angeschlossen; Werkzeugstahl überarbeitet
 - **4.6.3** (29.12.2026): Auswahlfragen beim Spritzguss und Bohren verraten die Lösung nicht mehr vorab
 - **4.6.2** (29.12.2026): Zeichnung der Abdeckkappe berichtigt (Anguss, Teile je Schuss, Umriss im Schnitt), Zeichnung und Tabellenbuch bei allen Rechenaufgaben erreichbar

@@ -1,6 +1,6 @@
 // Stimmen der Kollegen: vorab mit KI erzeugte Tondateien (assets/ton). Beim Spielen wird kein Sprachdienst benutzt.
 // Fehlt ein Satz (zum Beispiel wegen wechselnder Zahlen), bleibt er Text.
-import { TON, STAND } from './ton.js?v=2612291029';
+import { TON, STAND } from './ton.js?v=2612291050';
 export const spricht = { wer: '', pegel: 0 };
 export function sauber(t) { return t.replace(/<[^>]*>/g, ' ').replace(/[„“"»«]/g, '').replace(/\s+/g, ' ').trim(); }
 export const saetze = t => sauber(t).match(/.+?[.!?]+(?=\s|$)|.+$/g)?.reduce((l, x) => { x = x.trim(); l.length && l[l.length - 1].length < 16 ? l[l.length - 1] += ' ' + x : l.push(x); return l; }, []) || []; // kurze Ausrufe hängen am nächsten Satz, das klingt natürlicher
