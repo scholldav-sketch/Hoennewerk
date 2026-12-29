@@ -1,10 +1,10 @@
 // Kapitel Spritzguss: Abdeckkappe aus PP, eigener Kreis der vollständigen Handlung
 import * as T from 'three';
-import * as X from './textur.js?v=2612291014';
-import { kern, neuK, de, messbild, raum } from './kern.js?v=2612291014';
-import { SW, ZONEN, STUFEN4, INFO4, LEIT4, PSA4, FRAGEN4, FOLGE4, MITTEL4, VORHER4, RECH4, WAHL4, GESP4, PHASEN, PHFALSCH, FEHLER, PARAM, urteil, SICHT4, MANGEL4, NOT4, REFL4, VORSATZ4, KRIT4 } from './spritzinhalt.js?v=2612291014';
-import { HALLE2 } from './spritzhalle.js?v=2612291014';
-import { THEMEN4 } from './team.js?v=2612291014';
+import * as X from './textur.js?v=2612291020';
+import { kern, neuK, de, messbild, raum } from './kern.js?v=2612291020';
+import { SW, ZONEN, STUFEN4, INFO4, LEIT4, PSA4, FRAGEN4, FOLGE4, MITTEL4, VORHER4, RECH4, WAHL4, GESP4, PHASEN, PHFALSCH, FEHLER, PARAM, urteil, SICHT4, MANGEL4, NOT4, REFL4, VORSATZ4, KRIT4 } from './spritzinhalt.js?v=2612291020';
+import { HALLE2 } from './spritzhalle.js?v=2612291020';
+import { THEMEN4 } from './team.js?v=2612291020';
 const V = (x, y, z) => new T.Vector3(x, y, z), PI = Math.PI, kl = T.MathUtils.clamp;
 export const neuS = () => Object.assign(neuK(), { zonen: [180, 180, 180, 180], wz: 20, kraft: 100, an: [], hand: 0, par: { ...SW.start }, letzt: null, teil: '', erkannt: 0, sicht: [], schuss: 0, neu: 0, kiste: 0 });
 export function starteSpritzguss(Q, stand0) {
@@ -14,7 +14,7 @@ export function starteSpritzguss(Q, stand0) {
   const zUrl = zeichnen(R0.text), O = { jupp: [V(3.75, 1.5, -.35), V(3.05, 0, .55)], spind: [V(3.6, 1.2, 6.5), V(3.5, 0, 5.6)], zeichnung: [V(6.65, 1.55, 4.0), V(5.05, 0, 3.8)], buch: [V(-4.0, .85, -6.05), V(-4.0, 0, -5.1)], anweisung: [V(1.1, 1.7, -6.9), V(1.1, 0, -5.4)], katalog: [V(3.4, 1.8, -6.9), V(3.4, 0, -5.3)], tafel: [V(-1.2, 1.8, -6.9), V(-1.2, 0, -5.3)], lager: [V(-8.4, 1.15, -2.7), V(-7.0, 0, -2.5)], s_tuer: [V(mx - .75, 1.25, mz + .5), V(mx - 1.0, 0, .45)], s_heiz: [V(mx + .75, 1.25, mz), V(mx + .95, 0, .1)], s_kuehl: [V(.35, .35, -2.4), V(.5, 0, -3.35)], s_not: [V(mx + .45, 1.38, mz + .62), V(mx + .42, 0, .05)], trichter: [V(mx + 1.44, 1.7, mz), V(mx + 1.44, 0, -.05)], maschine: [V(mx + .36, 1.5, mz + .6), V(mx + .42, 0, .05)], boden: [V(mx + 1.44, .02, -.4), V(mx + 1.5, 0, .3)], pruef: [V(6.25, .92, 3.85), V(5.25, 0, 4.1)] };
   if (!R0.zeiS) R0.zeiS = R0.bild(zeichnen.c, 1.05, .75, 6.682, 1.62, 4.0, -PI / 2);
   let h = null, temp = [25, 25, 25, 25], koerner = null;
-  const S = () => K.S, plan = () => W.planZeig2({ kopf: ['Azubi', 'Abdeckkappe', 'PP'], sp: ['Wert', ''], zeilen: S().plan.folge.map(i => [FOLGE4[i], MITTEL4[i], i === 2 ? '220 °C' : i === 3 && S().plan.w.kraft ? S().plan.w.kraft[1] + ' kN' : '', '']), n: 8, werte: Object.keys(RECH4).map(i => [RECH4[i].t, S().plan.w[i] ? S().plan.w[i].at(-1) + ' ' + RECH4[i].f.at(-1)[3] : '']), frei: S().f.gesp ? 'Jupp ✓' : '', tipps: [['Schutztür zu,', 'dann starten'], ['Erst warm,', 'dann drehen'], ['Nur einen Wert', 'ändern'], ['Kalt messen,', 'nicht warm']], formel: ['F = A · p : 100', 't = s · (1 + 2 · s)'] });
+  const S = () => K.S, plan = () => W.planZeig2({ kopf: ['Azubi', 'Abdeckkappe', S().wahl.stoff ? 'PP' : ''], sp: ['Wert', ''], zeilen: S().plan.folge.map(i => [FOLGE4[i], MITTEL4[i], i === 2 ? '220 °C' : i === 3 && S().plan.w.kraft ? S().plan.w.kraft[1] + ' kN' : '', '']), n: 8, werte: Object.keys(RECH4).map(i => [RECH4[i].t, S().plan.w[i] ? S().plan.w[i].at(-1) + ' ' + RECH4[i].f.at(-1)[3] : '']), frei: S().f.gesp ? 'Jupp ✓' : '', tipps: [['Schutztür zu,', 'dann starten'], ['Erst warm,', 'dann drehen'], ['Nur einen Wert', 'ändern'], ['Kalt messen,', 'nicht warm']], formel: ['F = A · p : 100', 't = s · (1 + 2 · s)'] });
   const K = kern(Q, X, {
     raum: 'halle2', NZ: HALLE2.NZ, licht: HALLE2.licht, helm: 1, ort: 'Halle', wahlT: 'Material und Einstellungen', buchT: 'Datenblatt ansehen', name: 'Spritzguss', art: 'V', key: 'fs-spritz1', neu: neuS, STUFEN: STUFEN4, INFO: INFO4, LEIT: LEIT4, KRIT: KRIT4, VORSATZ: VORSATZ4, FOLGE: FOLGE4, MITTEL: MITTEL4, VORHER: VORHER4, RECH: RECH4, THEMEN: THEMEN4, folgeTh: 'sfolge', O, zUrl, jupp: [3.75, 0, -.35], juppDreh: -.66,
     start: '<p>Heute arbeitest du in Halle 2 an der Spritzgießmaschine 1. Aus kleinen Kunststoffkörnern wird eine Abdeckkappe. Du füllst Granulat ein, heizt auf und stellst die Maschine ein, bis die Teile gut sind.</p><p>Jupp hilft dir, wenn du ihn fragst.</p>', fertigText: 'Deine Maschine läuft, und die Teile sind freigegeben.', fertigTitel: 'Deine Teile sind freigegeben',

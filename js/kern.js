@@ -1,7 +1,7 @@
 // Gemeinsamer Kern der Kapitel: Raum, Jupp, Aufgabenliste, Fragen, Arbeitsplan, Rechenaufgaben, Mappe, Bewertung
 import * as T from 'three';
-import { werkraum } from './werkraum.js?v=2612291014';
-import { juppKopf } from './psa.js?v=2612291014';
+import { werkraum } from './werkraum.js?v=2612291020';
+import { juppKopf } from './psa.js?v=2612291020';
 export { juppKopf };
 const V = (x, y, z) => new T.Vector3(x, y, z), PI = Math.PI;
 export const de = (n, s = 1) => n.toLocaleString('de-DE', { minimumFractionDigits: s, maximumFractionDigits: s });
