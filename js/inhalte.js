@@ -1,5 +1,5 @@
 // Fachinhalte der Schicht, Zielgruppe: 1. Ausbildungsjahr.
-export const VERSION = '4.6.3';
+export const VERSION = '4.6.4';
 // Hier lassen sich Texte, Werte und Tipps ohne 3D-Kenntnisse ändern.
 // Sechs Aufträge. n = Schenkellänge, tol = erlaubte Abweichung, b = Teilebreite, s = Steg, t = Blechdicke, r = Innenradius, band = Bandbreite (alles in mm)
 // st = Werkstoff, tau = Scherfestigkeit in N/mm², sl = Schnittlinie in mm, gew = Werkzeuggewicht in kg, zuviel = so viel ist das Erststück nach dem Rüsten zu lang

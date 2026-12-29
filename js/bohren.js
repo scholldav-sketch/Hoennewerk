@@ -1,10 +1,10 @@
 // Kapitel Bohren: zwei Durchgangslöcher an der Säulenbohrmaschine, eigener Kreis der vollständigen Handlung
 import * as T from 'three';
-import * as X from './textur.js?v=2612291020';
-import { kern, neuK, de, messbild, raum } from './kern.js?v=2612291020';
-import { PL, STUFEN3, INFO3, LEIT3, PSA3, FRAGEN3, FOLGE3, MITTEL3, VORHER3, RECH3, WAHL3, GESP3, SPANN3, REFL3, VORSATZ3, KRIT3, SICHT3 } from './bohrinhalt.js?v=2612291020';
-import { MANGEL4, NOT4 } from './spritzinhalt.js?v=2612291020';
-import { THEMEN3 } from './team.js?v=2612291020';
+import * as X from './textur.js?v=2612291029';
+import { kern, neuK, de, messbild, raum } from './kern.js?v=2612291029';
+import { PL, STUFEN3, INFO3, LEIT3, PSA3, FRAGEN3, FOLGE3, MITTEL3, VORHER3, RECH3, WAHL3, GESP3, SPANN3, REFL3, VORSATZ3, KRIT3, SICHT3 } from './bohrinhalt.js?v=2612291029';
+import { MANGEL4, NOT4 } from './spritzinhalt.js?v=2612291029';
+import { THEMEN3 } from './team.js?v=2612291029';
 const V = (x, y, z) => new T.Vector3(x, y, z), PI = Math.PI, kl = T.MathUtils.clamp, STUFE = [350, 500, 800, 1250, 2000];
 export const neuB = () => Object.assign(neuK(), { sicht: [], riss: [], koern: [], ein: { n: 0, tief: 6, an: [] }, loch: 0, senk: [], br: 0, neu: 0, heiss: 0 });
 export function starteBohren(Q, stand0) {
