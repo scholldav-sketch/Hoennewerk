@@ -1,14 +1,14 @@
-import { ausstatten, kranflasche, plantafel } from './ausstattung.js?v=2612290835';
-import { pausenBau } from './pausen.js?v=2612290835';
+import { ausstatten, kranflasche, plantafel } from './ausstattung.js?v=2612291006';
+import { pausenBau } from './pausen.js?v=2612291006';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as klon } from 'three/addons/utils/SkeletonUtils.js';
-import * as X from './textur.js?v=2612290835';
-import { bauHof } from './hof.js?v=2612290835';
-import { fahrzeugBau } from './fahrzeuge.js?v=2612290835';
-import { ausruesten, amGesicht } from './psa.js?v=2612290835';
+import * as X from './textur.js?v=2612291006';
+import { bauHof } from './hof.js?v=2612291006';
+import { fahrzeugBau } from './fahrzeuge.js?v=2612291006';
+import { ausruesten, amGesicht } from './psa.js?v=2612291006';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 
 export async function bau(scene, stufe, melde) {

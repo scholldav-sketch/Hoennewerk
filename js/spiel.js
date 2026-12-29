@@ -1,15 +1,15 @@
 import * as T from 'three';
-import { sage as ansage, lies as liesVor, still, spricht, pegel, vertont } from './stimme.js?v=2612290835';
+import { sage as ansage, lies as liesVor, still, spricht, pegel, vertont } from './stimme.js?v=2612291006';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { bau } from './welt.js?v=2612290835';
-import { SNACKS, GETRAENKE } from './pausen.js?v=2612290835';
-import { AUFTRAG as A, STUFEN, PSA, COILS, INFOS, LEITFRAGEN, ABLAUF, MITTEL, RUECKFRAGEN, RECHNEN, ANSCHLAG, ENTDECKEN, WISSEN, GRUND, FRAGEN, RUECKBLICK, FERTIGUNG, ENTSCHEID, FOLGE, SICHT, HASPEL, MANGEL, EINSETZEN, WERKE, setzeAuftrag, VERSION } from './inhalte.js?v=2612290835';
-import { GLOSSAR, markiere } from './glossar.js?v=2612290835';
-import { kodiere, dekodiere, teamCode, sauber, streu, NAMEN, THEMEN } from './team.js?v=2612290835';
+import { bau } from './welt.js?v=2612291006';
+import { SNACKS, GETRAENKE } from './pausen.js?v=2612291006';
+import { AUFTRAG as A, STUFEN, PSA, COILS, INFOS, LEITFRAGEN, ABLAUF, MITTEL, RUECKFRAGEN, RECHNEN, ANSCHLAG, ENTDECKEN, WISSEN, GRUND, FRAGEN, RUECKBLICK, FERTIGUNG, ENTSCHEID, FOLGE, SICHT, HASPEL, MANGEL, EINSETZEN, WERKE, setzeAuftrag, VERSION } from './inhalte.js?v=2612291006';
+import { GLOSSAR, markiere } from './glossar.js?v=2612291006';
+import { kodiere, dekodiere, teamCode, sauber, streu, NAMEN, THEMEN } from './team.js?v=2612291006';
 
 const $ = i => document.getElementById(i), grob = matchMedia('(pointer:coarse)').matches, V = (x, y, z) => new T.Vector3(x, y, z), kl = T.MathUtils.clamp;
 const de = (n, s = 1) => n.toLocaleString('de-DE', { minimumFractionDigits: s, maximumFractionDigits: s });
@@ -505,12 +505,12 @@ const FIGUREN = [['lena', 'Lena'], ['mia', 'Mia'], ['ben', 'Ben'], ['deniz', 'De
 function figurWahl(o) { o.innerHTML = ''; o.className = 'figs'; o.setAttribute('role', 'group'); o.setAttribute('aria-label', 'Deine Figur'); for (const [id, n] of FIGUREN) { const b = el(o, 'button', E.figur === id ? 'an' : ''); b.type = 'button'; b.setAttribute('aria-pressed', E.figur === id); b.innerHTML = `<img src="assets/figuren/${id}.jpg" alt="" width="108" height="135"><span>${n}</span>`; b.onclick = () => { E.figur = id; merk('fs-einst', E); W.figur(id); figurWahl(o); if (o.id !== 'fig') figurWahl($('fig')); }; } }
 // ---------- Arcade ----------
 let arc = null;
-async function arcade() { if (arc || modus !== 'start') return; tonAn(); $('arcB').disabled = true; try { const { starteArcade } = await import('./arcade.js?v=2612290835'); $('start').hidden = true; $('hud').hidden = false; document.body.classList.add('ar'); modus = zuvor = 'arcade'; kam.rotation.order = 'YXZ'; if (tief) tief.frequency.value = 9000; for (const k in W.leute) { const l = W.leute[k]; l.weg = null; l.schau = null; }
+async function arcade() { if (arc || modus !== 'start') return; tonAn(); $('arcB').disabled = true; try { const { starteArcade } = await import('./arcade.js?v=2612291006'); $('start').hidden = true; $('hud').hidden = false; document.body.classList.add('ar'); modus = zuvor = 'arcade'; kam.rotation.order = 'YXZ'; if (tief) tief.frequency.value = 9000; for (const k in W.leute) { const l = W.leute[k]; l.weg = null; l.schau = null; }
   arc = starteArcade({ W, sz, kam, tast, $, el, piep, hupe, meld, gut: gutT, karte, knopf, zu, tonAn, kollid, E, grob, get offen() { return offen; }, get ac() { return ac; }, get raus() { return raus; }, get joy() { return joy; }, get zieht() { return !!dreh || document.pointerLockElement === c; }, get gier() { return gier; }, set gier(v) { gier = v; }, get nick() { return nick; }, set nick(v) { nick = v; }, ende: () => { arc = null; still(); document.body.classList.remove('ar'); $('hud').hidden = true; $('start').hidden = false; modus = zuvor = 'start'; joy = dreh = null; document.exitPointerLock?.(); kapitel(1); } }); c.focus({ preventScroll: true }); } catch (e) { console.error(e); document.body.classList.remove('ar'); $('hud').hidden = true; $('start').hidden = false; modus = zuvor = 'start'; arc = null; } $('arcB').disabled = false; }
 $('arcB').onclick = arcade; if (new URLSearchParams(location.search).get('arcade') === '0') $('arcB').hidden = true;
 // ---------- Kapitelauswahl und Lehrwerkstatt ----------
 // Kapitel mit eigenem Spielstand: Kürzel der Knöpfe, Speicherplatz, Startfunktion
-const KAPS = [['wk', 'fs-werk1', async () => (await import('./werkstatt.js?v=2612290835')).starteWerkstatt], ['bo', 'fs-bohr1', async () => (await import('./bohren.js?v=2612290835')).starteBohren], ['sp', 'fs-spritz1', async () => (await import('./spritzguss.js?v=2612290835')).starteSpritzguss]];
+const KAPS = [['wk', 'fs-werk1', async () => (await import('./werkstatt.js?v=2612291006')).starteWerkstatt], ['bo', 'fs-bohr1', async () => (await import('./bohren.js?v=2612291006')).starteBohren], ['sp', 'fs-spritz1', async () => (await import('./spritzguss.js?v=2612291006')).starteSpritzguss]];
 function kapitel(zeig) { const st = lies('fs-stand4'); $('weiter').hidden = !(st && (st.st > 0 || st.info?.length)); $('weiter').onclick = () => { tonAn(); beginn(Object.assign(neuS(), lies('fs-stand4'))); }; for (const [k, key] of KAPS) { const sw = lies(key), w = $(k + 'W'), n = $(k + 'N'); w.hidden = !(sw && !sw.ende && (sw.st > 0 || sw.info?.length)); n.className = w.hidden ? 'g' : 'l'; n.textContent = w.hidden ? 'Starten' : 'Neu starten'; $(k + 'F').hidden = !sw?.ende; } if (zeig != null) { $('sK').hidden = !zeig; $('sB').hidden = !!zeig; $('start').classList.toggle('k', !!zeig); $('start').scrollTop = 0; } }
 function zumStart() { modus = zuvor = 'start'; joy = dreh = weg = null; $('hud').hidden = true; $('start').hidden = false; document.exitPointerLock?.(); figurWahl($('fig')); kapitel(1); still(); if (neuB) neuLaden(); }
 function heim() { speich(); W.zustand.lauf = false; zumStart(); }
