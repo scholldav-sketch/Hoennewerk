@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 4.6.1**
+**Version 4.6.2**
 
 ## Spielen
 
@@ -48,6 +48,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **4.6.2** (29.12.2026): Zeichnung der Abdeckkappe berichtigt (Anguss, Teile je Schuss, Umriss im Schnitt), Zeichnung und Tabellenbuch bei allen Rechenaufgaben erreichbar
 - **4.6.1** (29.12.2026): Impressum mit Hinweis auf die Erstellung mit KI
 - **4.6.0** (29.12.2026): Bohren mit Sichtprüfung der Bohrmaschine: neuer Schritt im Arbeitsplan, vier Prüfstellen mit wechselndem Mangel, Kabel mit Steckdose und Riemenkasten mit Keilriemen an der Maschine
 - **4.5.0** (29.12.2026): Spritzguss beginnt mit der Sichtprüfung der Anlage: neuer erster Schritt im Arbeitsplan, vier Prüfstellen an der Maschine mit wechselndem Mangel, Funktionsprüfung am Not-Halt

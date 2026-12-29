@@ -1,7 +1,7 @@
 // Halle 2: Kunststofftechnik. Industriehalle mit drei Spritzgießmaschinen, Materiallager, Silos, Werkzeugregal, Prüfplatz
 import * as T from 'three';
-import { planBlatt } from './ausstattung.js?v=2612291006';
-import { spritzmaschine, haelfte, kappe } from './spritzmaschine.js?v=2612291006';
+import { planBlatt } from './ausstattung.js?v=2612291014';
+import { spritzmaschine, haelfte, kappe } from './spritzmaschine.js?v=2612291014';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 export const HALLE2 = {
   NZ: [[1.1, .45], [1.1, -3.1], [1.1, -5.2], [1.1, 1.8], [1.1, 5.4], [-2.4, .45], [-2.4, -3.1], [-2.4, -5.2], [-2.4, 1.8], [4.7, .7], [4.7, -3.1], [4.7, -5.2], [4.7, 1.8], [4.7, 3.9], [4.7, 5.5], [-5.6, .45], [-6.9, .45], [-6.9, -3.1], [-6.9, -5.0], [-6.9, 1.8], [7.6, 1.0], [10, 1.0]],
