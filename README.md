@@ -2,7 +2,7 @@
 
 3D-Lernspiel für Maschinen- und Anlagenführer, erstes Ausbildungsjahr. Läuft im Browser, ohne Anmeldung.
 
-**Version 4.5.0**
+**Version 4.6.0**
 
 ## Spielen
 
@@ -48,6 +48,7 @@ Der Spielstand bleibt im Browser des jeweiligen Geräts. Im Modus „Zwei Spiele
 
 Die Nummer steht auf der Startseite, in den Einstellungen und im Lernprotokoll. Sie wird in `js/inhalte.js` (`VERSION`) gepflegt.
 
+- **4.6.0** (29.12.2026): Bohren mit Sichtprüfung der Bohrmaschine: neuer Schritt im Arbeitsplan, vier Prüfstellen mit wechselndem Mangel, Kabel mit Steckdose und Riemenkasten mit Keilriemen an der Maschine
 - **4.5.0** (29.12.2026): Spritzguss beginnt mit der Sichtprüfung der Anlage: neuer erster Schritt im Arbeitsplan, vier Prüfstellen an der Maschine mit wechselndem Mangel, Funktionsprüfung am Not-Halt
 - **4.4.0** (29.12.2026): Spritzguss spielt jetzt in Halle 2, einer eigenen Industriehalle mit drei Maschinen, Silos, Materiallager und Werkzeugregal. Gehörschutz gehört dort zur Schutzausrüstung
 - **4.3.0** (28.12.2026): Neues Kapitel „Spritzguss“ mit eigenem Raum, Spritzgießmaschine, Fehlerkatalog und eigenem Kreis der vollständigen Handlung, Auswertung für alle vier Kapitel, neue Fachwörter mit Bild

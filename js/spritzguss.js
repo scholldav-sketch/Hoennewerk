@@ -1,10 +1,10 @@
 // Kapitel Spritzguss: Abdeckkappe aus PP, eigener Kreis der vollständigen Handlung
 import * as T from 'three';
-import * as X from './textur.js?v=2612290022';
-import { kern, neuK, de, messbild, raum } from './kern.js?v=2612290022';
-import { SW, ZONEN, STUFEN4, INFO4, LEIT4, PSA4, FRAGEN4, FOLGE4, MITTEL4, VORHER4, RECH4, WAHL4, GESP4, PHASEN, PHFALSCH, FEHLER, PARAM, urteil, SICHT4, MANGEL4, NOT4, REFL4, VORSATZ4, KRIT4 } from './spritzinhalt.js?v=2612290022';
-import { HALLE2 } from './spritzhalle.js?v=2612290022';
-import { THEMEN4 } from './team.js?v=2612290022';
+import * as X from './textur.js?v=2612290835';
+import { kern, neuK, de, messbild, raum } from './kern.js?v=2612290835';
+import { SW, ZONEN, STUFEN4, INFO4, LEIT4, PSA4, FRAGEN4, FOLGE4, MITTEL4, VORHER4, RECH4, WAHL4, GESP4, PHASEN, PHFALSCH, FEHLER, PARAM, urteil, SICHT4, MANGEL4, NOT4, REFL4, VORSATZ4, KRIT4 } from './spritzinhalt.js?v=2612290835';
+import { HALLE2 } from './spritzhalle.js?v=2612290835';
+import { THEMEN4 } from './team.js?v=2612290835';
 const V = (x, y, z) => new T.Vector3(x, y, z), PI = Math.PI, kl = T.MathUtils.clamp;
 export const neuS = () => Object.assign(neuK(), { zonen: [180, 180, 180, 180], wz: 20, kraft: 100, an: [], hand: 0, par: { ...SW.start }, letzt: null, teil: '', erkannt: 0, sicht: [], schuss: 0, neu: 0, kiste: 0 });
 export function starteSpritzguss(Q, stand0) {

@@ -1,8 +1,8 @@
 // Lehrwerkstatt: Raum, Werkbänke, Schraubstock, Handwerkzeuge
 import * as T from 'three';
-import { bohrmaschine } from './bohrmaschine.js?v=2612290022';
-import { spritzhalle } from './spritzhalle.js?v=2612290022';
-import { planBlatt } from './ausstattung.js?v=2612290022';
+import { bohrmaschine } from './bohrmaschine.js?v=2612290835';
+import { spritzhalle } from './spritzhalle.js?v=2612290835';
+import { planBlatt } from './ausstattung.js?v=2612290835';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 export function werkraum(W, X, stufe, art = 'metall') {
   const m = W.m, Bau = W.Bau, M = o => new T.MeshStandardMaterial(o), R = X.rnd, G = new T.Group(), hit = [], wand = (a, b, c, d) => hit.push([a, b, c, d]);
@@ -73,7 +73,7 @@ export function werkraum(W, X, stufe, art = 'metall') {
   // ---------- Säulenbohrmaschine ----------
   const bm = bohrmaschine(G, { m, Bau, M, X, lack, guss, gruen, blau, rotK, dreh, bild, text, za }); wand(bm.x - .33, bm.x + .36, za, bm.z + .36);
   bild(X.schild([['Säulenbohrmaschine', 80]], { bg: '#1d6470', fg: '#fff', w: 1000, h: 130 }), .92, .12, bm.x, 2.42, za + .012);
-  bild(X.cv(700, 1000, g => { g.fillStyle = '#fffdf2'; g.fillRect(0, 0, 700, 1000); g.fillStyle = '#1f5fa8'; g.fillRect(0, 0, 700, 130); text(g, 'Betriebsanweisung', 350, 68, 68, '#fff'); ['Schutzbrille tragen', 'Keine Handschuhe', 'Haare zusammenbinden', 'Teil fest einspannen', 'Schlüssel abziehen', 'Haube schließen'].forEach((t, i) => { g.fillStyle = i === 1 ? '#b3261a' : '#1f5fa8'; g.beginPath(); g.arc(66, 215 + i * 134, 30, 0, 7); g.fill(); text(g, i + 1, 66, 217 + i * 134, 38, '#fff'); text(g, t, 116, 217 + i * 134, 50, '#16211f', 600, 'left'); }); }), .42, .6, .36, 1.62, za + .02);
+  bild(X.cv(700, 1000, g => { g.fillStyle = '#fffdf2'; g.fillRect(0, 0, 700, 1000); g.fillStyle = '#1f5fa8'; g.fillRect(0, 0, 700, 130); text(g, 'Betriebsanweisung', 350, 68, 68, '#fff'); ['Erst Sichtprüfung', 'Schutzbrille tragen', 'Keine Handschuhe', 'Haare zusammenbinden', 'Teil fest einspannen', 'Schlüssel abziehen', 'Haube schließen'].forEach((t, i) => { g.fillStyle = i === 2 ? '#b3261a' : '#1f5fa8'; g.beginPath(); g.arc(66, 205 + i * 118, 30, 0, 7); g.fill(); text(g, i + 1, 66, 207 + i * 118, 38, '#fff'); text(g, t, 116, 207 + i * 118, 50, '#16211f', 600, 'left'); }); }), .42, .6, .36, 1.62, za + .02);
   moebel({ buch: 'Metall', plakat: ['Werkstattordnung', 'Schutzbrille und Schuhe tragen', 'Schmuck und Uhr ablegen', 'Nur Feilen mit Heft benutzen', 'Späne mit dem Besen entfernen', 'Teile entgraten', 'Schäden sofort melden', 'Platz sauber verlassen'] });
   b.fertig(G);
   // ---------- Bewegliche Teile für die Handarbeit ----------
